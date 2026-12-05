@@ -33,8 +33,10 @@ Los componentes de presentación no consultan Supabase directamente. Los servici
 ## Estado actual
 
 - Inicio Next.js y consulta de eventos publicados desde el repositorio Supabase.
-- Contratos de eventos, fotos, cotizaciones, reseñas, usuarios admin y Storage.
-- Ruta `/admin` solo placeholder visual. Clerk corresponde al módulo de autenticación asignado a David.
+- Contratos de eventos, fotos, cotizaciones, reseñas, usuarios admin, autenticación y Storage.
+- Autenticación con Clerk (`middleware.ts`, `/sign-in`, `/acceso-denegado`) y protección de `/admin` validada contra `admin_users` en PostgreSQL/Supabase (`requireAdminPage` / `requireAdminAction`).
 - No se modifica ni se elimina la aplicación Vite existente.
+- La home de `next-app` es un esqueleto provisional de migración; el diseño final sigue en la app Vite (raíz).
+- Si ves "Evento de prueba" en la home, es una fila temporal en `events` de Supabase que debe borrarse o pasarse a `draft`.
 
 Consulta `docs/` para el modelo de datos y el plan de migración.

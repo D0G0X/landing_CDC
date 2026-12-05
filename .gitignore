@@ -3,6 +3,7 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo
@@ -22,3 +23,4 @@ logs/
 next-app/node_modules/
 next-app/.next/
 next-app/.pnpm-store/
+next-app/.admin-test-credentials.local
