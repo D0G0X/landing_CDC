@@ -27,7 +27,10 @@ export default async function HomePage() {
         <p className="eyebrow">Manta, Ecuador · ULEAM</p>
         <h1>El escenario de tus ideas.</h1>
         <p className="lead">Un lugar para reunir personas, compartir ideas y hacer posibles nuevos encuentros.</p>
-        <p><Link href="#cotizar">Cuéntanos qué imaginas →</Link></p>
+        <div className="action-row">
+          <Link className="btn" href="/admin">Acceso administrativo</Link>
+          <Link className="btn btn-secondary" href="#cotizar">Cuéntanos qué imaginas →</Link>
+        </div>
       </section>
       <section id="espacios" className="section">
         <p className="eyebrow">Un lugar para encontrarnos</p><h2>Un espacio, muchas posibilidades.</h2>

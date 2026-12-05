@@ -17,11 +17,16 @@
 
 ## Reparto acordado
 
-- Coordinación: arquitectura, base de datos, contratos, integración y revisión.
-- David: eventos y galerías.
-- Stalin: cotizaciones.
-- Dereck: reseñas.
-- Alan: panel administrativo y dashboard.
+- David: autenticación y permisos (Clerk, conexión a PostgreSQL/Supabase y protección de `/admin`).
+- Stalin: eventos y galería (registro, edición, publicación e imágenes).
+- Dereck: cotizaciones (formulario público y gestión en `/admin`).
+- Alan: reseñas (envío público y moderación en `/admin`).
+
+## Uso del guard administrativo en `/admin`
+
+- En Server Components o páginas de `/admin`: `const admin = await requireAdminPage()` desde `@/lib/admin-guard`.
+- En Server Actions o Route Handlers privados: `const admin = await requireAdminAction()` (o `requireAdminAction(["admin"])` si es exclusivo de rol `admin`).
+- No confiar solo en el diseño ni en `middleware.ts`: cada mutación administrativa debe llamar a `requireAdminAction()`.
 
 ## Comandos
 
