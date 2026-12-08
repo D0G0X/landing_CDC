@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache"
 import { createDraft, editEvent, EventInputError } from "@/application/events/manage-events"
 import { getAdminEventsRepository } from "@/infrastructure/container"
 import { AdminAuthorizationError, requireAdminAction } from "@/lib/admin-guard"
+import { isUuid } from "@/lib/uuid"
 
 export async function saveEvent(eventId: string | null, input: FormData) {
   let createdId: string | undefined
@@ -14,6 +15,7 @@ export async function saveEvent(eventId: string | null, input: FormData) {
     if (eventId === null) {
       createdId = await createDraft(repository, input)
     } else {
+      if (!isUuid(eventId)) throw new EventInputError("El evento solicitado no es válido.")
       await editEvent(repository, eventId, user.role, input)
     }
   } catch (error) {

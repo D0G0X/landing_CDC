@@ -16,3 +16,20 @@
 .event-admin-schedule { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .event-error { color: #8c231e; }
 .event-admin-section button:disabled { cursor: default; opacity: 0.6; }
+.event-admin-gallery { border-top: 1px solid var(--line); padding-top: 24px; }
+.event-admin-gallery > form { max-width: 780px; }
+.event-admin-gallery h2 { margin: 0 0 18px; font-size: clamp(24px, 4vw, 36px); }
+.event-admin-photos { display: grid; gap: 12px; list-style: none; padding: 0; margin: 24px 0 0; }
+.event-admin-photos li { display: grid; grid-template-columns: minmax(0, 160px) minmax(0, 1fr); align-items: start; gap: 18px; padding: 14px; border: 1px solid var(--line); background: var(--surface); }
+.event-admin-photos img { width: 100%; aspect-ratio: 8 / 5; height: auto; object-fit: cover; }
+.event-photo-info { display: grid; justify-items: start; gap: 12px; min-width: 0; }
+.event-upload-row, .event-alt-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; width: 100%; margin-block: 12px; }
+.event-alt-form { margin: 0; }
+.event-upload-row label, .event-alt-form label { flex: 1 1 220px; overflow-wrap: anywhere; }
+.event-upload-row p { flex-basis: 100%; margin: 0; }
+.event-photo-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.event-photo-buttons button { min-height: 36px; padding: 6px 9px; border: 1px solid var(--line); background: var(--paper); font: inherit; font-size: 12px; cursor: pointer; }
+@media (max-width: 600px) {
+  .event-admin-photos li { grid-template-columns: minmax(0, 1fr); }
+  .event-admin-photos img { max-width: 240px; }
+}

@@ -7,5 +7,5 @@ export interface UploadImageInput {
 export interface FileStorageProvider {
   upload(input: UploadImageInput): Promise<void>
   remove(paths: string[]): Promise<void>
-  getPublicUrl(path: string): string
+  download(path: string): Promise<Blob | null>
 }

@@ -5,6 +5,7 @@ import { getAdminEventsRepository } from "@/infrastructure/container"
 import { requireAdminPage } from "@/lib/admin-guard"
 import { isUuid } from "@/lib/uuid"
 import { EventForm } from "../event-form"
+import { EventGalleryEditor } from "../event-gallery-editor"
 
 export default async function EditEventPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireAdminPage()
@@ -23,6 +24,10 @@ export default async function EditEventPage({ params }: { params: Promise<{ id: 
       </div>
       {!editable && <p className="muted">Con tu rol puedes editar eventos en borrador.</p>}
       <EventForm event={event} editable={editable} />
+      <EventGalleryEditor
+        eventId={event.id} editable={editable} published={event.status === "published"}
+        images={event.images.map(({ id, altText, isCover }) => ({ id, altText, isCover }))}
+      />
     </section>
   )
 }

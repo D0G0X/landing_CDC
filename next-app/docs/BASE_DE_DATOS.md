@@ -7,7 +7,8 @@ El esquema inicial se ejecutó manualmente en Supabase y contiene `events`, `eve
 - `event_images.event_id → events.id` con borrado en cascada.
 - `event_images.storage_path` identifica el objeto del bucket; no almacenar URLs duplicadas.
 - Índice parcial limita la portada a una imagen por evento.
-- Solo eventos publicados y sus galerías asociadas se leen públicamente.
+- Solo eventos publicados y sus galerías asociadas se leen públicamente. El bucket privado `event-gallery` conserva sus rutas. Next.js sirve cada imagen a través de una ruta que comprueba el evento y el estado de publicación.
+- La galería modifica metadatos mediante una función reservada al cliente de servidor. El orden, la portada y la autorización por estado se comprueban bajo un bloqueo por evento.
 - Cotizaciones nuevas empiezan en `received`; reseñas empiezan en `pending`.
 - `admin_users.clerk_user_id` identifica al usuario Clerk; no se guardan contraseñas.
 

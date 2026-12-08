@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { listPublishedEvents } from "@/application/events/list-published-events"
 import { getEventsRepository } from "@/infrastructure/container"
+import { publicEventPhotoUrl } from "@/lib/event-photo-url"
 
 export const dynamic = "force-dynamic"
 
@@ -41,9 +42,9 @@ export default async function HomePage() {
         {eventLoadFailed ? <p className="empty">No se pudieron cargar los eventos. Revisa la conexión y las políticas RLS de Supabase.</p> :
           events?.length ? <div className="event-grid">{events.map((event) => {
             const cover = event.images.find((image) => image.isCover) ?? event.images[0]
-            const coverUrl = cover ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/event-gallery/${cover.storagePath}` : null
+            const coverUrl = cover ? publicEventPhotoUrl(event.slug, cover.id) : null
             return <article className="event-card" key={event.id}>
-              {coverUrl && <Image src={coverUrl} alt={cover.altText} width={1200} height={750} />}
+              {cover && coverUrl && <Image src={coverUrl} alt={cover.altText} width={1200} height={750} unoptimized />}
               <p className="eyebrow">{event.eventDate ?? "Fecha por anunciar"}</p><h3>{event.title}</h3>
               <p className="muted">{event.description}</p><p className="muted">{event.location}</p>
             </article>
