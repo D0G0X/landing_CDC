@@ -3,6 +3,8 @@
 import { redirect } from "next/navigation"
 import { revalidatePath } from "next/cache"
 import { createDraft, editEvent, EventInputError } from "@/application/events/manage-events"
+import { changeEventStatus } from "@/application/events/publish-event"
+import type { PublicationStatus } from "@/domain/repositories/admin-events-repository"
 import { getAdminEventsRepository } from "@/infrastructure/container"
 import { AdminAuthorizationError, requireAdminAction } from "@/lib/admin-guard"
 import { isUuid } from "@/lib/uuid"
@@ -29,5 +31,32 @@ export async function saveEvent(eventId: string | null, input: FormData) {
   revalidatePath("/admin/eventos")
   if (createdId) redirect("/admin/eventos/" + createdId)
   revalidatePath("/admin/eventos/" + eventId)
+  revalidatePublicEvents()
   return { message: "Cambios guardados." }
+}
+
+export async function changePublication(eventId: string, status: PublicationStatus) {
+  try {
+    await requireAdminAction(["admin"])
+    if (!isUuid(eventId) || (status !== "published" && status !== "hidden")) {
+      throw new EventInputError("La operación de publicación no es válida.")
+    }
+    await changeEventStatus(getAdminEventsRepository(), eventId, status)
+  } catch (error) {
+    if (error instanceof EventInputError || error instanceof AdminAuthorizationError) {
+      return { error: error.message }
+    }
+    console.error("Error al cambiar la publicación", error)
+    return { error: "No se pudo actualizar la publicación. Inténtalo de nuevo." }
+  }
+
+  revalidatePath("/admin/eventos")
+  revalidatePath("/admin/eventos/" + eventId)
+  revalidatePublicEvents()
+  return { message: status === "published" ? "Evento publicado." : "Evento oculto." }
+}
+
+function revalidatePublicEvents() {
+  revalidatePath("/")
+  revalidatePath("/eventos/[slug]", "page")
 }

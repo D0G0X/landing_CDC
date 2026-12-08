@@ -1,6 +1,8 @@
 import "server-only"
 import type { AdminRole } from "@/domain/repositories/admin-users-repository"
-import type { AdminEventsRepository, EventDetails } from "@/domain/repositories/admin-events-repository"
+import type {
+  AdminEventsRepository, EventDetails, EventPublicationResult, PublicationStatus,
+} from "@/domain/repositories/admin-events-repository"
 import type {
   AdminEventImagesRepository, EventImagesRepository, GalleryChange, GalleryRejection, GalleryResult,
 } from "@/domain/repositories/event-images-repository"
@@ -98,6 +100,14 @@ export class SupabaseEventsRepository implements
       .eq("id", eventId).maybeSingle()
     if (error) throw new Error("No se pudo consultar la galería: " + error.message)
     return data ? mapEvent(data as EventRow).images : []
+  }
+
+  async changeStatus(id: string, status: PublicationStatus): Promise<EventPublicationResult> {
+    const { data, error } = await createSupabaseAdminClient().rpc("change_event_status", {
+      p_event_id: id, p_new_status: status,
+    })
+    if (error) throw new Error("No se pudo cambiar la publicación: " + error.message)
+    return data
   }
 
   async listForAdministration(): Promise<EventRecord[]> {

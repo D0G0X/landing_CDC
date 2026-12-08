@@ -42,8 +42,8 @@ export function EventGalleryEditor({ eventId, images, editable, published }: {
           const response = await fetch("/api/admin/eventos/" + eventId + "/imagenes", {
             method: "POST", headers: { "X-Event-Upload": "1" }, body,
           })
-          const result = await response.json()
-          if (!response.ok || !result.ok) throw new Error(result.error ?? "No se pudo subir esta foto.")
+          const result = await response.json().catch(() => null)
+          if (!response.ok || !result?.ok) throw new Error(result?.error ?? "No se pudo subir esta foto.")
         } catch (error) {
           remaining.push({ ...photo, error: error instanceof Error ? error.message : "No se pudo subir esta foto." })
         }

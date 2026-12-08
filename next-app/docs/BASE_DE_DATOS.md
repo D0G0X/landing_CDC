@@ -14,7 +14,7 @@ El esquema inicial se ejecutó manualmente en Supabase y contiene `events`, `eve
 
 ## Estados
 
-- Eventos: `draft`, `published`, `hidden`.
+- Eventos: `draft`, `published`, `hidden`. Los editores gestionan borradores. Los administradores pueden publicar, ocultar y volver a publicar. La publicación requiere una portada y se ejecuta con el mismo bloqueo por evento que las mutaciones de galería.
 - Cotizaciones: `received`, `reviewing`, `quoted`, `accepted`, `rejected`, `closed`.
 - Reseñas: `pending`, `approved`, `rejected`.
 

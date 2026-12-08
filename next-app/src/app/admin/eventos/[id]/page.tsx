@@ -6,6 +6,7 @@ import { requireAdminPage } from "@/lib/admin-guard"
 import { isUuid } from "@/lib/uuid"
 import { EventForm } from "../event-form"
 import { EventGalleryEditor } from "../event-gallery-editor"
+import { EventPublication } from "../event-publication"
 
 export default async function EditEventPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireAdminPage()
@@ -28,6 +29,9 @@ export default async function EditEventPage({ params }: { params: Promise<{ id: 
         eventId={event.id} editable={editable} published={event.status === "published"}
         images={event.images.map(({ id, altText, isCover }) => ({ id, altText, isCover }))}
       />
+      {user.role === "admin" && (
+        <EventPublication eventId={event.id} status={event.status} hasCover={event.images.some((photo) => photo.isCover)} />
+      )}
     </section>
   )
 }
