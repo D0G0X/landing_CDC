@@ -1,0 +1,18 @@
+.event-admin-section { display: grid; gap: 24px; padding-bottom: 56px; }
+.event-admin-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.event-admin-heading h1, .event-admin-section > h1 { margin: 0; overflow-wrap: anywhere; }
+.event-admin-list { display: grid; padding: 0; margin: 0; list-style: none; }
+.event-admin-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.event-admin-list a { font-weight: 700; text-decoration: underline; overflow-wrap: anywhere; }
+.event-admin-list p { margin: 4px 0 0; }
+.event-status { padding: 6px 12px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; }
+.event-admin-form { max-width: 780px; }
+.event-admin-form fieldset { display: grid; gap: 18px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.event-admin-form label, .event-admin-label { display: grid; gap: 6px; font-weight: 700; }
+.event-admin-form input, .event-admin-form textarea, .event-admin-label input {
+  width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 400;
+}
+.event-admin-form .btn { justify-self: start; }
+.event-admin-schedule { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.event-error { color: #8c231e; }
+.event-admin-section button:disabled { cursor: default; opacity: 0.6; }
