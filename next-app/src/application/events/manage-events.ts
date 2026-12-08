@@ -44,7 +44,7 @@ export function readEventDetails(input: FormData): EventDetails {
   if ((startTime && !timePattern.test(startTime)) || (endTime && !timePattern.test(endTime))) {
     throw new EventInputError("Ingresa un horario válido.")
   }
-  if (endTime && (!startTime || endTime <= startTime)) {
+  if (startTime && endTime && endTime <= startTime) {
     throw new EventInputError("La hora de finalización debe ser posterior a la hora de inicio.")
   }
 

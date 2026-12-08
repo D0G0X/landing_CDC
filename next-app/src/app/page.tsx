@@ -1,18 +1,17 @@
-import Image from "next/image"
 import Link from "next/link"
 import { listPublishedEvents } from "@/application/events/list-published-events"
+import { groupPublishedEvents } from "@/application/events/public-event-schedule"
 import { getEventsRepository } from "@/infrastructure/container"
-import { publicEventPhotoUrl } from "@/lib/event-photo-url"
+import { EventCard } from "./eventos/event-card"
 
 export const dynamic = "force-dynamic"
 
 export default async function HomePage() {
-  let events = null
-  let eventLoadFailed = false
+  let groups: ReturnType<typeof groupPublishedEvents> | undefined
   try {
-    events = await listPublishedEvents(getEventsRepository())
-  } catch {
-    eventLoadFailed = true
+    groups = groupPublishedEvents(await listPublishedEvents(getEventsRepository()))
+  } catch (error) {
+    console.error("No se pudo cargar la página de eventos publicados", error)
   }
 
   return (
@@ -37,18 +36,21 @@ export default async function HomePage() {
         <p className="eyebrow">Un lugar para encontrarnos</p><h2>Un espacio, muchas posibilidades.</h2>
         <p className="muted">La experiencia visual actual de Vite se conservará mientras se migra módulo por módulo a esta aplicación.</p>
       </section>
-      <section id="eventos" className="section">
-        <p className="eyebrow">Archivo de encuentros</p><h2>Eventos</h2>
-        {eventLoadFailed ? <p className="empty">No se pudieron cargar los eventos. Revisa la conexión y las políticas RLS de Supabase.</p> :
-          events?.length ? <div className="event-grid">{events.map((event) => {
-            const cover = event.images.find((image) => image.isCover) ?? event.images[0]
-            const coverUrl = cover ? publicEventPhotoUrl(event.slug, cover.id) : null
-            return <article className="event-card" key={event.id}>
-              {cover && coverUrl && <Image src={coverUrl} alt={cover.altText} width={1200} height={750} unoptimized />}
-              <p className="eyebrow">{event.eventDate ?? "Fecha por anunciar"}</p><h3>{event.title}</h3>
-              <p className="muted">{event.description}</p><p className="muted">{event.location}</p>
-            </article>
-          })}</div> : <p className="empty">Todavía no hay eventos publicados. Los eventos de estado “published” aparecerán aquí.</p>}
+      <section id="eventos" className="section event-public-section" aria-labelledby="public-events-heading">
+        <h2 id="public-events-heading">Eventos</h2>
+        {!groups ? <p className="empty">No se pudieron cargar los eventos. Inténtalo más tarde.</p> : (
+          <>
+            <h3>Próximos eventos</h3>
+            {groups.upcoming.length ? <div className="event-grid">{groups.upcoming.map((event) => <EventCard key={event.id} event={event} />)}</div> :
+              <p className="empty">Por ahora no hay próximos eventos anunciados.</p>}
+            {groups.archive.length > 0 && (
+              <>
+                <h3>Archivo de encuentros</h3>
+                <div className="event-grid">{groups.archive.map((event) => <EventCard key={event.id} event={event} />)}</div>
+              </>
+            )}
+          </>
+        )}
       </section>
       <section id="cotizar" className="section">
         <p className="eyebrow">El siguiente encuentro</p><h2>Cuéntanos tu idea.</h2>

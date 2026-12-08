@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/application/auth/authorize-admin.test.ts",
+    "test": "node --experimental-strip-types --test src/application/auth/authorize-admin.test.ts src/application/events/public-event-schedule.test.ts",
     "images:webp": "node scripts/convert-images-to-webp.mjs"
   },
   "dependencies": {

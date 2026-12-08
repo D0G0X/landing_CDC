@@ -17,7 +17,7 @@ Copy-Item .env.example .env.local
 pnpm dev
 ```
 
-Configura en `.env.local` la URL y publishable key del proyecto Supabase. `.env.local` está excluido de Git.
+Configura en `.env.local` las variables de Supabase y Clerk descritas en `.env.example`. El panel requiere un usuario activo en `public.admin_users`. `.env.local` está excluido de Git.
 
 ## Arquitectura
 
@@ -32,7 +32,7 @@ Los componentes de presentación no consultan Supabase directamente. Los servici
 
 ## Estado actual
 
-- Inicio Next.js y consulta de eventos publicados desde el repositorio Supabase.
+- Gestión de eventos y galería en `/admin/eventos`. La portada de Next.js muestra los próximos eventos publicados y el archivo de encuentros con una ficha y galería por evento.
 - Contratos de eventos, fotos, cotizaciones, reseñas, usuarios admin, autenticación y Storage.
 - Autenticación con Clerk (`middleware.ts`, `/sign-in`, `/acceso-denegado`) y protección de `/admin` validada contra `admin_users` en PostgreSQL/Supabase (`requireAdminPage` / `requireAdminAction`).
 - No se modifica ni se elimina la aplicación Vite existente.

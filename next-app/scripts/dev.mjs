@@ -1,12 +1,11 @@
 import { spawn } from "node:child_process"
-import { existsSync } from "node:fs"
-import path from "node:path"
+import { createRequire } from "node:module"
 
 const isWindows = process.platform === "win32"
-const nextBin = path.resolve("node_modules", ".bin", isWindows ? "next.cmd" : "next")
-const command = existsSync(nextBin) ? nextBin : "next"
+const require = createRequire(import.meta.url)
+const nextBin = require.resolve("next/dist/bin/next")
 
-const child = spawn(command, ["dev"], {
+const child = spawn(process.execPath, [nextBin, "dev"], {
   stdio: ["inherit", "pipe", "inherit"],
   env: process.env,
 })
