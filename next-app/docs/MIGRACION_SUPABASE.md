@@ -2,7 +2,7 @@
 
 Supabase es temporal para pruebas; no escribir acceso al proveedor fuera de sus adaptadores. Clerk está fuera del alcance de esta migración de datos.
 
-1. **Módulos actuales:** lectura pública de eventos y galerías mediante `SupabaseEventsRepository`; archivos mediante `SupabaseStorageProvider`. Cotizaciones, reseñas y admin aún no tienen adaptador implementado.
+1. **Módulos actuales:** eventos y galerías usan `SupabaseEventsRepository`, los archivos usan `SupabaseStorageProvider` y las cotizaciones usan `SupabaseQuotationsRepository`. El acceso administrativo se comprueba con `SupabaseAdminUsersRepository`. Reseñas está pendiente.
 2. **Contratos estables:** `EventsRepository`, `EventImagesRepository`, `QuotationsRepository`, `ReviewsRepository`, `AdminUsersRepository`, `FileStorageProvider`.
 3. **Implementaciones a sustituir:** adaptadores en `src/infrastructure/database/supabase` y `src/infrastructure/storage/supabase`.
 4. **Datos:** exportar eventos, imágenes, solicitudes, reseñas y relación del usuario admin con su identidad externa; validar conteos antes/después.

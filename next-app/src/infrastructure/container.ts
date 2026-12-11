@@ -1,4 +1,7 @@
 import "server-only"
+import type { AdminQuotationsRepository, QuotationsRepository } from "@/domain/repositories/quotations-repository"
+import { SupabaseQuotationsRepository } from "@/infrastructure/database/supabase/quotations-repository"
+
 import type { AdminEventsRepository } from "@/domain/repositories/admin-events-repository"
 import type { AdminEventImagesRepository } from "@/domain/repositories/event-images-repository"
 import type { EventsRepository } from "@/domain/repositories/events-repository"
@@ -29,4 +32,12 @@ export function getAdminUsersRepository() {
 
 export function getAuthProvider() {
   return new ClerkAuthProvider()
+}
+
+export function getQuotationsRepository(): QuotationsRepository {
+  return new SupabaseQuotationsRepository()
+}
+
+export function getAdminQuotationsRepository(): AdminQuotationsRepository {
+  return new SupabaseQuotationsRepository()
 }

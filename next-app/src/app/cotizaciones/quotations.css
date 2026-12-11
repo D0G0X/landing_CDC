@@ -1,0 +1,14 @@
+.quotation-form { max-width: 52rem; margin-block: 1rem; }
+.quotation-form fieldset, .quotation-fields { display: grid; gap: 1rem; min-width: 0; }
+.quotation-form fieldset { margin: 0; padding: 0; border: 0; }
+.quotation-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.quotation-form label, .quotation-filter label { display: grid; gap: .35rem; font-weight: 600; }
+.quotation-form :is(input, select, textarea), .quotation-filter select { padding: .7rem; min-width: 0; font: inherit; color: var(--ink); border: 1px solid var(--line); background: var(--surface); }
+.quotation-form textarea { resize: vertical; }
+.quotation-form .btn { justify-self: start; }
+.quotation-error { color: #952b25; }
+.quotation-filter, .quotation-pages { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+.quotation-entry { border-bottom: 1px solid var(--line); padding-block: 1rem; overflow-wrap: anywhere; }
+.quotation-entry summary { cursor: pointer; font-weight: 700; }
+.quotation-description { white-space: pre-wrap; }
+.quotation-pages { margin-block: 1.5rem; }
