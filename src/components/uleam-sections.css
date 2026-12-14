@@ -184,3 +184,13 @@ section[id] { scroll-margin-top:72px; }
   .marquee-column { height:auto; transform:none; padding-block:24px; }
   .marquee-column-second,.review-card-duplicate,.marquee-fade { display:none; }
 }
+
+/* Resenas reales publicadas */
+.review-card-live h3 { font-size: 18px; }
+.review-card-live p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow-wrap: anywhere;
+}
