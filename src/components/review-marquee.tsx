@@ -1,4 +1,4 @@
-import type { PublicReview } from "../lib/reviews"
+import type { PublicReview } from "../lib/review-types"
 
 const placeholderCards = [
   {
@@ -19,7 +19,7 @@ const placeholderCards = [
   {
     mark: "04",
     title: "Tu historia",
-    text: "Las primeras reseñas verificadas de organizadores y asistentes darán vida a este espacio.",
+    text: "Las primeras reseñas aprobadas de organizadores y asistentes darán vida a este espacio.",
   },
 ]
 
@@ -85,7 +85,7 @@ function ReviewCard({
     >
       <div className="review-card-top">
         <span className="review-avatar">{initialsOf(review.fullName)}</span>
-        <span>RESEÑA VERIFICADA</span>
+        <span>RESEÑA APROBADA</span>
         <span
           className="review-star"
           aria-label={`${review.rating} de 5 estrellas`}

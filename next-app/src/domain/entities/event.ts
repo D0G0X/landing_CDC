@@ -16,6 +16,9 @@ export interface EventRecord {
   slug: string
   description: string
   eventDate: string | null
+  eventEndDate?: string | null
+  isConfirmed?: boolean
+  publicVisibility?: "public" | "private"
   startTime: string | null
   endTime: string | null
   location: string

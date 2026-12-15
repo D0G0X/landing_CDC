@@ -16,10 +16,11 @@ export function EventSchedule({ event }: { event: EventRecord }) {
 
 export function EventCard({ event }: { event: EventRecord }) {
   const cover = event.images.find((image) => image.isCover) ?? event.images[0]
+  const coverSrc = cover?.storagePath.startsWith("/media/") ? cover.storagePath : cover ? publicEventPhotoUrl(event.slug, cover.id) : "/media/event-photo-pending.svg"
   return (
     <article className="event-card">
-      {cover && <Image src={publicEventPhotoUrl(event.slug, cover.id)} alt={cover.altText}
-        width={1200} height={750} unoptimized />}
+      <Image src={coverSrc} alt={cover?.altText ?? `Fotografías pendientes para ${event.title}`}
+        width={1200} height={750} unoptimized />
       <div className="event-card-body">
         <EventSchedule event={event} />
         <h4><Link href={publicEventUrl(event.slug)}>{event.title}</Link></h4>

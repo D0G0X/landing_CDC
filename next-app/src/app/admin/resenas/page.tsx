@@ -3,7 +3,7 @@ import { listReviewsByStatus } from "@/application/reviews/list-reviews"
 import type { ReviewRecord, ReviewStatus } from "@/domain/entities/review"
 import { getReviewsRepository } from "@/infrastructure/container"
 import { requireAdminPage } from "@/lib/admin-guard"
-import { approveReview, rejectReview } from "./actions"
+import { approveReview, rejectReview, verifyReview } from "./actions"
 
 export const dynamic = "force-dynamic"
 
@@ -128,6 +128,9 @@ export default async function AdminReviewsPage({
                   >
                     {STATUS_LABEL[review.status]}
                   </span>
+                  <span className={`review-status ${review.verificationStatus === "verified" ? "review-status-approved" : "review-status-pending"}`}>
+                    {review.verificationStatus === "verified" ? "Procedencia verificada" : "Procedencia sin verificar"}
+                  </span>
                 </header>
 
                 <p className="review-comment">“{review.comment}”</p>
@@ -161,6 +164,12 @@ export default async function AdminReviewsPage({
                     )}
                   </div>
                 </footer>
+                {review.verificationStatus !== "verified" && <form className="review-verification-form" action={verifyReview}>
+                  <input type="hidden" name="id" value={review.id} />
+                  <input type="hidden" name="from" value={status} />
+                  <label>Referencia del procedimiento de verificación<input name="verificationNote" required minLength={10} maxLength={1000} placeholder="Cómo se confirmó que esta persona asistió al evento" /></label>
+                  <button className="btn btn-secondary" type="submit">Marcar procedencia verificada</button>
+                </form>}
               </article>
             ))}
           </div>

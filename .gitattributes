@@ -31,6 +31,14 @@
 *.mpg                filter=lfs diff=lfs merge=lfs -text
 *.mpeg               filter=lfs diff=lfs merge=lfs -text
 
+# Assets del sitio CCP: se almacenan directamente en Git para evitar depender
+# de una cuota de Git LFS agotada en el repositorio.
+RECURSOSEVENT/** -filter -diff -merge
+next-app/public/media/events/** -filter -diff -merge
+next-app/public/media/logo-ccp.png -filter -diff -merge
+next-app/public/media/uleam-project-film-new.mp4 -filter -diff -merge
+public/media/uleam-project-film-new.mp4 -filter -diff -merge
+
 # ---------------------------------------------------------------------------
 # Audio
 # ---------------------------------------------------------------------------

@@ -23,4 +23,7 @@ logs/
 next-app/node_modules/
 next-app/.next/
 next-app/.pnpm-store/
+nest-api/.pnpm-store/
+nest-api/node_modules/
+nest-api/dist/
 next-app/.admin-test-credentials.local

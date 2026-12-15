@@ -1,13 +1,22 @@
-# Plan para retirar Supabase
+# Supabase temporal y migraciones
 
-Supabase es temporal para pruebas; no escribir acceso al proveedor fuera de sus adaptadores. Clerk está fuera del alcance de esta migración de datos.
+Supabase es el proveedor elegido para pruebas mientras se define la infraestructura final. Las migraciones se versionan en `supabase/migrations`; la aplicación no las ejecuta automáticamente.
 
-1. **Módulos actuales:** eventos y galerías usan `SupabaseEventsRepository`, los archivos usan `SupabaseStorageProvider` y las cotizaciones usan `SupabaseQuotationsRepository`. El acceso administrativo se comprueba con `SupabaseAdminUsersRepository`. Reseñas está pendiente.
-2. **Contratos estables:** `EventsRepository`, `EventImagesRepository`, `QuotationsRepository`, `ReviewsRepository`, `AdminUsersRepository`, `FileStorageProvider`.
-3. **Implementaciones a sustituir:** adaptadores en `src/infrastructure/database/supabase` y `src/infrastructure/storage/supabase`.
-4. **Datos:** exportar eventos, imágenes, solicitudes, reseñas y relación del usuario admin con su identidad externa; validar conteos antes/después.
-5. **Archivos:** copiar objetos del bucket `event-gallery`, conservar rutas o transformar referencias en una migración y comprobar que cada fila resuelve a un objeto.
-6. **Variables:** cambiar URL, claves y cualquier configuración de storage. Mantener secretos únicamente en el servidor.
-7. **Verificación:** pruebas de contrato para cada adaptador, consulta pública, operaciones administrativas, formularios y revisión manual de imágenes.
+## Migración CCP
 
-El proveedor sustituto no está definido y no se implementa hasta que el equipo lo decida.
+`20261215000000_ccp_platform_expansion.sql` amplía el esquema inicial con espacios y catálogo, relaciones de cotización, verificación independiente de reseñas, visitas, agenda interna y funciones transaccionales. Es aditiva respecto a las tablas actuales; incluye una normalización limitada de una ubicación por defecto exacta. Revísala con el equipo antes de aplicarla.
+
+Pasos para el responsable del proyecto:
+
+1. Confirmar que apunta al proyecto **de pruebas** correcto y obtener un respaldo/exportación actual.
+2. Revisar el SQL completo, las políticas RLS, permisos de funciones, triggers y nombres que ya existan.
+3. Ejecutarlo manualmente en el SQL Editor de Supabase de pruebas o con el flujo de migraciones aprobado por el equipo.
+4. Verificar que la migración termina sin error y consultar tablas, índices, policies, bucket privado `space-gallery` y RPC creadas.
+5. Probar lecturas públicas y mutaciones autenticadas desde la aplicación; confirmar que roles sin permiso reciben rechazo.
+6. Cargar registros de prueba no sensibles y comprobar eventos anteriores, galería, cotización y conflictos de calendario.
+
+No ejecutes esta migración sobre producción sin respaldo y aprobación institucional. No compartas claves de servicio en el navegador, capturas ni Git.
+
+## Cambio futuro de proveedor
+
+La capa Next consume Nest por HTTP y no accede a Supabase directamente. En Nest aún hay servicios acoplados a `SupabaseService`; para sustituir Supabase habrá que extraer interfaces de persistencia y almacenamiento, migrar datos y archivos, probar equivalencia y cambiar los adaptadores/configuración. Clerk permanece como proveedor de identidad, separado del motor de datos.

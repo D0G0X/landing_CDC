@@ -2,10 +2,20 @@ import { esES } from "@clerk/localizations"
 import { ClerkProvider } from "@clerk/nextjs"
 import type { Metadata } from "next"
 import "./globals.css"
+import "./public-pages.css"
+import "../../../src/landing.css"
+import "../../../src/components/uleam-sections.css"
 
 export const metadata: Metadata = {
-  title: "Centro de Convenciones ULEAM",
-  description: "Un espacio para conectar ideas y personas en Manta, Manabí.",
+  title: "Centro de Convenciones del Pacífico | ULEAM",
+  description: "Un espacio institucional en Manta para encuentros, ideas y eventos.",
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
+  openGraph: {
+    siteName: "Centro de Convenciones del Pacífico · ULEAM",
+    locale: "es_EC",
+    type: "website",
+  },
+  icons: { icon: "/media/logo-ccp.png" },
 }
 
 const clerkAppearance = {

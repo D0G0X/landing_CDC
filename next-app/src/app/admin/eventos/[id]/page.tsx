@@ -30,7 +30,7 @@ export default async function EditEventPage({ params }: { params: Promise<{ id: 
         images={event.images.map(({ id, altText, isCover }) => ({ id, altText, isCover }))}
       />
       {user.role === "admin" && (
-        <EventPublication eventId={event.id} status={event.status} hasCover={event.images.some((photo) => photo.isCover)} />
+        <EventPublication eventId={event.id} status={event.status} hasCover={event.images.some((photo) => photo.isCover)} confirmed={event.isConfirmed} eventDate={event.eventDate} />
       )}
     </section>
   )

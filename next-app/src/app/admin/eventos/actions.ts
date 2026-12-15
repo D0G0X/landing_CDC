@@ -56,6 +56,21 @@ export async function changePublication(eventId: string, status: PublicationStat
   return { message: status === "published" ? "Evento publicado." : "Evento oculto." }
 }
 
+export async function setEventConfirmation(eventId: string, confirmed: boolean) {
+  try {
+    await requireAdminAction(["admin"])
+    if (!isUuid(eventId) || typeof confirmed !== "boolean") throw new EventInputError("La confirmación del evento no es válida.")
+    await getAdminEventsRepository().setConfirmation(eventId, confirmed)
+  } catch (error) {
+    if (error instanceof EventInputError || error instanceof AdminAuthorizationError) return { error: error.message }
+    return { error: "No se pudo actualizar la confirmación del evento." }
+  }
+  revalidatePath("/admin/eventos")
+  revalidatePath("/admin/eventos/" + eventId)
+  revalidatePublicEvents()
+  return { message: confirmed ? "Evento confirmado para el calendario público." : "Evento retirado del calendario público." }
+}
+
 function revalidatePublicEvents() {
   revalidatePath("/")
   revalidatePath("/eventos/[slug]", "page")

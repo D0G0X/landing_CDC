@@ -3,6 +3,7 @@ import React from "react"
 import ReactDOM from "react-dom/client"
 
 import App from "./App"
+import { fetchApprovedReviews, submitReview } from "./lib/reviews"
 
 import "./index.css"
 import "./components/uleam-sections.css"
@@ -18,7 +19,7 @@ const isTourPage = window.location.pathname
   .endsWith("/experiencia-360")
 
 if (isTourPage)
-  document.title = "Experiencia 360° | Centro de Convenciones ULEAM"
+  document.title = "Experiencia 360° | Centro de Convenciones del Pacífico"
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -33,7 +34,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <VirtualTour />
       </React.Suspense>
     ) : (
-      <App />
+      <App loadReviews={fetchApprovedReviews} sendReview={submitReview} quoteHref="mailto:ccpac@uleam.edu.ec" />
     )}
   </React.StrictMode>,
 )

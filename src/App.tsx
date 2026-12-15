@@ -1,10 +1,11 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react"
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType } from "react"
 import { UleamGlobe } from "./components/uleam-globe"
 import { ReviewMarquee } from "./components/review-marquee"
 import { ReviewFormModal } from "./components/review-form-modal"
-import { fetchApprovedReviews, type PublicReview } from "./lib/reviews"
+import type { PublicReview, ReviewSubmission } from "./lib/review-types"
 import { tourUrl } from "./lib/navigation"
 import { useHeroStory } from "./lib/use-hero-story"
+import { contactInfo } from "./lib/contact-info"
 import heroImage from "./assets/galeria_uleam11.jpg"
 import galleryImage1 from "./assets/galeria_uleam1.jpg"
 import galleryImage2 from "./assets/galeria_uleam2.jpg"
@@ -22,7 +23,6 @@ import galleryImage13 from "./assets/galeria_uleam13.jpg"
 import galleryImage14 from "./assets/galeria_uleam14.jpg"
 import galleryImage15 from "./assets/galeria_uleam15.jpg"
 import galleryImage16 from "./assets/galeria_uleam16.jpg"
-import projectFilm from "./assets/uleam-project-film-new.mp4"
 import logoCcp from "./assets/logo-ccp.png"
 import eventEntranceImage from "./assets/evento-gastronomia-entrada.jpg"
 import eventVendorsImage from "./assets/evento-gastronomia-puestos.jpg"
@@ -34,9 +34,15 @@ const VirtualCardPreview = lazy(() =>
     default: module.VirtualCardPreview,
   })),
 )
+function assetUrl(asset: string | { src: string }): string {
+  return typeof asset === "string" ? asset : asset.src
+}
+
+const projectFilm = "/media/uleam-project-film-new.mp4"
+
 const images = {
-  hero: heroImage,
-  hall: galleryImage1,
+  hero: assetUrl(heroImage),
+  hall: assetUrl(galleryImage1),
   service:
     "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=84&w=1600",
   experience:
@@ -45,13 +51,13 @@ const images = {
     "https://images.unsplash.com/photo-1653821355736-0c2598d0a63e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=84&w=1400",
 }
 const navigation = [
-  { label: "Nosotros", href: "#nosotros" },
+  { label: "Inicio", href: "#inicio" },
+  { label: "Conócenos", href: "#nosotros" },
   { label: "Espacios", href: "#espacios" },
-  { label: "Proyecto", href: "#proyecto" },
-  { label: "Video", href: "#video" },
-  { label: "Recorrido 360°", href: "#recorrido-virtual" },
+  { label: "Eventos", href: "#eventos" },
   { label: "Servicios", href: "#servicios" },
-  { label: "Historias", href: "#resenas" },
+  { label: "Explora", href: "#proyecto" },
+  { label: "Contacto", href: "#contacto" },
 ]
 const slides = [
   {
@@ -65,15 +71,15 @@ const slides = [
     kicker: "Encuentros & celebraciones",
     title: "Momentos que reúnen.",
     text: "Hay ocasiones que merecen vivirse juntos. Imagina una celebración con una atmósfera propia y cada detalle pensado para tus invitados.",
-    image: galleryImage2,
-    alt: "Vista del proyecto del Centro de Convenciones ULEAM",
+    image: assetUrl(galleryImage2),
+    alt: "Vista del proyecto del Centro de Convenciones del Pacífico",
   },
   {
     kicker: "Eventos corporativos",
     title: "Conexiones que crecen.",
     text: "Reúne a tu equipo, presenta lo que viene o inicia una nueva alianza. Cada formato encuentra aquí una posibilidad.",
-    image: galleryImage3,
-    alt: "Vista del proyecto del Centro de Convenciones ULEAM",
+    image: assetUrl(galleryImage3),
+    alt: "Vista del proyecto del Centro de Convenciones del Pacífico",
   },
 ]
 const projectImages = [
@@ -82,9 +88,9 @@ const projectImages = [
   galleryImage11, galleryImage12, galleryImage13, galleryImage14, galleryImage15,
   galleryImage16,
 ].map((src, index) => ({
-  src,
-  alt: `Vista ${index + 1} del proyecto del Centro de Convenciones ULEAM`,
-  caption: "Centro de Convenciones ULEAM",
+  src: assetUrl(src),
+  alt: `Vista ${index + 1} del proyecto del Centro de Convenciones del Pacífico`,
+  caption: "Centro de Convenciones del Pacífico · ULEAM",
 }))
 const archivedEvents = [
   {
@@ -94,14 +100,14 @@ const archivedEvents = [
     description:
       "Sabores, saberes y encuentros que celebran la gastronomía de Manabí. Un registro de las actividades y las personas que dieron vida a esta edición.",
     date: "Edición 2026 · día por confirmar",
-    location: "Centro de Convenciones ULEAM · Manta",
-    cover: eventEntranceImage,
-    coverAlt: "Ingreso a la II Cumbre Mundial Gastronómica en el Centro de Convenciones ULEAM",
+    location: "Centro de Convenciones del Pacífico · Manta",
+    cover: assetUrl(eventEntranceImage),
+    coverAlt: "Ingreso a la II Cumbre Mundial Gastronómica en el Centro de Convenciones del Pacífico",
     gallery: [
-      { src: eventEntranceImage, alt: "Ingreso de la Cumbre Mundial Gastronómica", caption: "La bienvenida a la Cumbre" },
-      { src: eventVendorsImage, alt: "Expositores presentan sus productos gastronómicos", caption: "Expositores y sabores" },
-      { src: eventChefImage, alt: "Demostración culinaria durante la Cumbre", caption: "Demostraciones culinarias" },
-      { src: eventCacaoImage, alt: "Muestra de cacao y productos tradicionales de Manabí", caption: "Cacao y tradición manabita" },
+      { src: assetUrl(eventEntranceImage), alt: "Ingreso de la Cumbre Mundial Gastronómica", caption: "La bienvenida a la Cumbre" },
+      { src: assetUrl(eventVendorsImage), alt: "Expositores presentan sus productos gastronómicos", caption: "Expositores y sabores" },
+      { src: assetUrl(eventChefImage), alt: "Demostración culinaria durante la Cumbre", caption: "Demostraciones culinarias" },
+      { src: assetUrl(eventCacaoImage), alt: "Muestra de cacao y productos tradicionales de Manabí", caption: "Cacao y tradición manabita" },
     ],
   },
 ]
@@ -133,17 +139,31 @@ function Arrow({ down = false }: { down?: boolean }) {
     </svg>
   )
 }
-function Brand() {
+export type LandingImageProps = { src: string; alt: string; className?: string; loading?: "lazy" | "eager"; fetchPriority?: "high" | "low" | "auto" }
+
+function Brand({ imageComponent }: { imageComponent?: ComponentType<LandingImageProps> }) {
+  const LogoImage = imageComponent ?? "img"
   return (
-    <a href="#inicio" className="brand" aria-label="CCU, ir al inicio">
-      <img
-        src={logoCcp}
+    <a href="#inicio" className="brand" aria-label="CCP, ir al inicio">
+      <LogoImage
+        src={assetUrl(logoCcp)}
         alt="Centro de Convenciones del Pacífico"
         className="brand-logo"
       />
     </a>
   )
 }
+export type LandingEvent = (typeof archivedEvents)[number]
+
+type LandingProps = {
+  loadReviews: () => Promise<PublicReview[]>
+  sendReview: (input: ReviewSubmission, options?: { honeypot?: string }) => Promise<void>
+  quoteHref?: string
+  upcomingEvents?: LandingEvent[]
+  eventArchive?: LandingEvent[]
+  imageComponent?: ComponentType<LandingImageProps>
+}
+
 function Chapter({
   number,
   label,
@@ -163,18 +183,35 @@ function Chapter({
     </div>
   )
 }
-export default function App() {
+export default function App({ loadReviews, sendReview, quoteHref = "#cotizar", upcomingEvents, eventArchive, imageComponent }: LandingProps) {
+  const LandingImage = imageComponent ?? "img"
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeNavigation, setActiveNavigation] = useState("#inicio")
   const [activeSlide, setActiveSlide] = useState(0)
   const [sliderPaused, setSliderPaused] = useState(false)
-  const [activeEvent, setActiveEvent] = useState<(typeof archivedEvents)[number] | null>(null)
+  const [activeEvent, setActiveEvent] = useState<LandingEvent | null>(null)
   const [activeEventPhoto, setActiveEventPhoto] = useState(0)
   const [reviewFormOpen, setReviewFormOpen] = useState(false)
   const [approvedReviews, setApprovedReviews] = useState<PublicReview[]>([])
+  const eventGroups = { upcoming: upcomingEvents ?? [], archive: eventArchive ?? archivedEvents }
+
+  useEffect(() => {
+    const targets = navigation
+      .map((item) => document.querySelector<HTMLElement>(item.href))
+      .filter((target): target is HTMLElement => target !== null)
+    if (!("IntersectionObserver" in window)) return
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+      if (visible) setActiveNavigation(`#${visible.target.id}`)
+    }, { rootMargin: "-18% 0px -65% 0px", threshold: [0, 0.15, 0.4, 0.7] })
+    targets.forEach((target) => observer.observe(target))
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     let cancelled = false
-    fetchApprovedReviews()
+    loadReviews()
       .then((reviews) => {
         if (!cancelled) setApprovedReviews(reviews)
       })
@@ -184,7 +221,7 @@ export default function App() {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [loadReviews])
 
   const closeReviewForm = useCallback(() => setReviewFormOpen(false), [])
   const heroRef = useRef<HTMLElement>(null)
@@ -230,6 +267,39 @@ export default function App() {
   }, [activeEvent])
   const goToSlide = (next: number) =>
     setActiveSlide((next + slides.length) % slides.length)
+  const openEvent = (event: LandingEvent) => {
+    setActiveEvent(event)
+    setActiveEventPhoto(0)
+  }
+  const renderEventCards = (events: LandingEvent[], tag: string) => (
+    <div className="event-archive-grid">
+      {events.map((event) => (
+        <article className="event-feature" key={event.id}>
+          {event.gallery.length > 0 ? <button type="button" className="event-image event-image-trigger" onClick={() => openEvent(event)}
+            aria-label={`Ver galería de ${event.title}`} aria-haspopup="dialog">
+            <LandingImage src={assetUrl(event.cover)} alt={event.coverAlt} loading="lazy" />
+            <span className="event-tag">{tag}</span>
+            <span className="event-image-count">{event.gallery.length} FOTOS <Arrow /></span>
+          </button> : <div className="event-image event-image-pending">
+            <LandingImage src={assetUrl(event.cover)} alt={event.coverAlt} loading="lazy" />
+            <span className="event-tag">{tag}</span>
+          </div>}
+          <div className="event-copy">
+            <p className="eyebrow">{event.category}</p>
+            <h3>{event.title}</h3>
+            <p>{event.description}</p>
+            <div className="event-meta">
+              <span><small>FECHA</small>{event.date}</span>
+              <span><small>LUGAR</small>{event.location}</span>
+            </div>
+            {event.gallery.length > 0 ? <button type="button" className="event-status event-gallery-link" onClick={() => openEvent(event)} aria-haspopup="dialog">
+              Abrir álbum · {event.gallery.length} imágenes <Arrow />
+            </button> : <p className="event-no-gallery">Fotografías pendientes de incorporar.</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  )
   const slide = slides[activeSlide]
   return (
     <div className="landing-page">
@@ -238,17 +308,17 @@ export default function App() {
       </a>
       <header className="site-header">
         <div className="landing-shell header-inner">
-          <Brand />
+          <Brand imageComponent={imageComponent} />
           <nav aria-label="Navegación principal" className="desktop-nav">
             {navigation.map((item) => (
-              <a key={item.href} href={item.href}>
+              <a key={item.href} href={item.href} aria-current={activeNavigation === item.href ? "location" : undefined}>
                 {item.label}
               </a>
             ))}
           </nav>
           <div className="header-actions">
-            <a href="#cotizar" className="header-cta">
-              Hablemos <Arrow />
+            <a href={quoteHref} className="header-cta">
+              Solicitar cotización <Arrow />
             </a>
             <button
               type="button"
@@ -273,16 +343,13 @@ export default function App() {
               <a
                 key={item.href}
                 href={item.href}
+                aria-current={activeNavigation === item.href ? "location" : undefined}
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
                 <Arrow />
               </a>
             ))}
-            <a href="#contacto" onClick={() => setMenuOpen(false)}>
-              Contacto
-              <Arrow />
-            </a>
           </nav>
         )}
       </header>
@@ -294,9 +361,9 @@ export default function App() {
           aria-labelledby="hero-title"
         >
           <div className="hero-stage">
-            <img
-              src={images.hero}
-              alt="Vista exterior del Centro de Convenciones ULEAM con su plaza y jardines"
+            <LandingImage
+              src={assetUrl(images.hero)}
+              alt="Vista exterior del Centro de Convenciones del Pacífico con su plaza y jardines"
               className="hero-scene-image"
               fetchPriority="high"
             />
@@ -305,7 +372,7 @@ export default function App() {
             <div className="hero-copy landing-shell">
               <p className="hero-eyebrow">
                 <span />
-                Manta, Ecuador · Centro de Convenciones ULEAM
+                Manta, Ecuador · Centro de Convenciones del Pacífico
               </p>
               <h1 id="hero-title">
                 <span>El escenario</span>
@@ -318,8 +385,8 @@ export default function App() {
                   Los grandes encuentros empiezan aquí.
                 </p>
                 <div className="hero-actions">
-                  <a href="#cotizar" className="button-primary">
-                    Crear mi evento <Arrow />
+                  <a href={quoteHref} className="button-primary">
+                    Solicitar cotización <Arrow />
                   </a>
                   <a href="#recorrido-virtual" className="hero-text-link">
                     Descubrir el espacio <Arrow />
@@ -396,13 +463,13 @@ export default function App() {
                   reúne. Una conversación que se convierte en un proyecto.
                 </p>
                 <p>
-                  En el Centro de Convenciones ULEAM, pensamos cada encuentro
-                  desde lo que importa: las personas, las ideas y lo que pueden
-                  crear juntas.
+                  Con el respaldo institucional de la ULEAM, el Centro de
+                  Convenciones del Pacífico reúne personas e ideas para hacer
+                  posibles nuevos encuentros.
                 </p>
               </div>
               <a href="#conexion-global" className="editorial-link">
-                Conoce nuestro punto de encuentro <Arrow down />
+                Conócenos <Arrow down />
               </a>
             </div>
           </div>
@@ -479,9 +546,9 @@ export default function App() {
             >
               <div className="space-image">
                 {slides.map((item, index) => (
-                  <img
+                  <LandingImage
                     key={item.title}
-                    src={item.image}
+                    src={assetUrl(item.image)}
                     alt={item.alt}
                     loading="lazy"
                     aria-hidden={index !== activeSlide}
@@ -555,7 +622,7 @@ export default function App() {
           className="landing-shell section-space project-section"
           aria-labelledby="project-title"
         >
-          <Chapter number="03" label="Conoce el proyecto" note="Centro de Convenciones ULEAM · Manta" />
+          <Chapter number="03" label="Conoce el proyecto" note="Centro de Convenciones del Pacífico · Manta" />
           <div className="section-intro">
             <div>
               <p className="eyebrow">Una mirada al espacio</p>
@@ -572,7 +639,7 @@ export default function App() {
           <div className="project-gallery" aria-label="Galería de imágenes del proyecto">
             {projectImages.map((image, index) => (
               <figure className={`project-gallery-item project-gallery-item-${index + 1}`} key={image.src}>
-                <img src={image.src} alt={image.alt} loading="lazy" />
+                <LandingImage src={assetUrl(image.src)} alt={image.alt} loading="lazy" />
                 <figcaption><span>0{index + 1}</span>{image.caption}</figcaption>
               </figure>
             ))}
@@ -587,10 +654,10 @@ export default function App() {
                 <br />
                 <em>un nuevo encuentro.</em>
               </h2>
-              <p>Descubre el Centro de Convenciones ULEAM en este recorrido audiovisual.</p>
+              <p>Descubre el Centro de Convenciones del Pacífico en este recorrido audiovisual.</p>
             </div>
-            <video className="project-film" controls preload="metadata" playsInline poster={galleryImage1}>
-              <source src={projectFilm} type="video/mp4" />
+            <video className="project-film" controls preload="metadata" playsInline poster={assetUrl(galleryImage1)}>
+              <source src={assetUrl(projectFilm)} type="video/mp4" />
               Tu navegador no puede reproducir este video.
             </video>
           </div>
@@ -715,50 +782,25 @@ export default function App() {
               </h2>
             </div>
             <p className="section-description">
-              Un archivo de congresos, celebraciones y experiencias de nuestra
-              comunidad. Abre cada evento para recorrer su galería.
+              Encuentros públicos de nuestra comunidad. Abre cada evento para
+              recorrer su galería de imágenes.
             </p>
           </div>
-          <div className="event-archive-grid">
-            {archivedEvents.map((event) => (
-              <article className="event-feature" key={event.id}>
-                <button
-                  type="button"
-                  className="event-image event-image-trigger"
-                  onClick={() => {
-                    setActiveEvent(event)
-                    setActiveEventPhoto(0)
-                  }}
-                  aria-label={`Ver galería de ${event.title}`}
-                  aria-haspopup="dialog"
-                >
-                  <img src={event.cover} alt={event.coverAlt} loading="lazy" />
-                  <span className="event-tag">Archivo de eventos</span>
-                  <span className="event-image-count">{event.gallery.length} FOTOS <Arrow /></span>
-                </button>
-                <div className="event-copy">
-                  <p className="eyebrow">{event.category}</p>
-                  <h3>{event.title}</h3>
-                  <p>{event.description}</p>
-                  <div className="event-meta">
-                    <span><small>FECHA</small>{event.date}</span>
-                    <span><small>LUGAR</small>{event.location}</span>
-                  </div>
-                  <button
-                    type="button"
-                    className="event-status event-gallery-link"
-                    onClick={() => {
-                      setActiveEvent(event)
-                      setActiveEventPhoto(0)
-                    }}
-                    aria-haspopup="dialog"
-                  >
-                    Abrir álbum · {event.gallery.length} imágenes <Arrow />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
+          {eventGroups.upcoming.length > 0 && <>
+            <h3 className="event-list-heading">Próximos eventos confirmados</h3>
+            {renderEventCards(eventGroups.upcoming, "Próximo evento")}
+          </>}
+          {eventGroups.archive.length > 0 && <>
+            <h3 className="event-list-heading">Archivo de encuentros</h3>
+            {renderEventCards(eventGroups.archive, "Archivo de eventos")}
+          </>}
+          {eventGroups.upcoming.length === 0 && eventGroups.archive.length === 0 &&
+            <p className="event-empty-state">Por el momento no hay eventos públicos confirmados.</p>}
+          {(eventGroups.upcoming.length > 0 || eventGroups.archive.length > 0) && (
+            <a href="/eventos" className="editorial-link event-all-link">
+              Ver todos los eventos <Arrow />
+            </a>
+          )}
         </section>
         {activeEvent && (
           <div className="event-modal-backdrop" onClick={() => setActiveEvent(null)}>
@@ -785,8 +827,8 @@ export default function App() {
                 </button>
               </header>
               <div className="event-gallery-viewer">
-                <img
-                  src={activeEvent.gallery[activeEventPhoto].src}
+                <LandingImage
+                  src={assetUrl(activeEvent.gallery[activeEventPhoto].src)}
                   alt={activeEvent.gallery[activeEventPhoto].alt}
                 />
                 <div className="event-gallery-caption">
@@ -804,7 +846,7 @@ export default function App() {
                     aria-label={`Ver foto ${index + 1}: ${photo.caption}`}
                     aria-pressed={index === activeEventPhoto}
                   >
-                    <img src={photo.src} alt="" loading="lazy" />
+                    <LandingImage src={assetUrl(photo.src)} alt="" loading="lazy" />
                   </button>
                 ))}
               </div>
@@ -812,7 +854,7 @@ export default function App() {
           </div>
         )}
         {reviewFormOpen && (
-          <ReviewFormModal onClose={closeReviewForm} />
+          <ReviewFormModal onClose={closeReviewForm} submitReview={sendReview} />
         )}
         <section
           id="resenas"
@@ -834,7 +876,7 @@ export default function App() {
                 recuerdos siguen.
               </p>
               <p className="reviews-note">
-                Aquí encontrarán su lugar las primeras reseñas verificadas de
+                Aquí encontrarán su lugar las primeras reseñas aprobadas de
                 quienes organizan y viven nuestros encuentros. Historias reales,
                 contadas por sus protagonistas.
               </p>
@@ -878,16 +920,16 @@ export default function App() {
                   imaginas y demos juntos el primer paso para hacerlo posible.
                 </p>
                 <a
-                  href="mailto:convenciones@uleam.edu.ec"
+                  href={quoteHref}
                   className="button-light"
                 >
-                  Hablemos de tu evento <Arrow />
+                  Solicitar cotización <Arrow />
                 </a>
                 <a
-                  href="mailto:convenciones@uleam.edu.ec"
+                  href={`mailto:${contactInfo.email}`}
                   className="quote-email"
                 >
-                  convenciones@uleam.edu.ec
+                  {contactInfo.email}
                 </a>
               </div>
             </div>
@@ -898,7 +940,7 @@ export default function App() {
         <div className="landing-shell">
           <div className="footer-main">
             <div>
-              <Brand />
+              <Brand imageComponent={imageComponent} />
               <p>
                 Un lugar para encontrarnos.
                 <br />
@@ -907,15 +949,11 @@ export default function App() {
             </div>
             <div>
               <p className="footer-title">Encuéntranos</p>
-              <a href="tel:+59352623028">+593 5 262 3028</a>
-              <a href="mailto:convenciones@uleam.edu.ec">
-                convenciones@uleam.edu.ec
+              <a href={`tel:${contactInfo.phone}`}>{contactInfo.phoneDisplay}</a>
+              <a href={`mailto:${contactInfo.email}`}>
+                {contactInfo.email}
               </a>
-              <p>
-                Av. Circunvalación, vía San Mateo
-                <br />
-                Manta, Manabí · Ecuador
-              </p>
+              <p>{contactInfo.location}</p>
             </div>
             <div>
               <p className="footer-title">Sigue la historia</p>
@@ -926,13 +964,13 @@ export default function App() {
                   </a>
                 ))}
                 <a href="#eventos">Eventos</a>
-                <a href="#cotizar">Crear mi evento</a>
+                <a href={quoteHref}>Solicitar cotización</a>
               </div>
             </div>
           </div>
           <div className="footer-bottom">
             <span>
-              © {new Date().getFullYear()} Centro de Convenciones ULEAM
+              © {new Date().getFullYear()} Centro de Convenciones del Pacífico
             </span>
             <span>Universidad Laica Eloy Alfaro de Manabí</span>
             <a href="#inicio">

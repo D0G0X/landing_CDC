@@ -12,7 +12,7 @@ export default function SignInPage() {
         <div className="editorial-topbar-inner">
           <Link className="brand-mark-group" href="/">
             <span className="brand-mark" aria-hidden="true">
-              CCU
+              CCP
               <span />
             </span>
             <span className="brand-title">

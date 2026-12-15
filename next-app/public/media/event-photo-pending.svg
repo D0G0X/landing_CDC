@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title">
+  <title id="title">Fotografías del evento pendientes</title>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25282d"/><stop offset="1" stop-color="#5a5144"/></linearGradient></defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <g fill="none" stroke="#c3a875" stroke-width="3" opacity=".85"><rect x="500" y="250" width="200" height="160" rx="4"/><circle cx="600" cy="330" r="38"/><path d="m520 390 48-48 34 31 27-25 50 52"/></g>
+  <text x="600" y="475" fill="#f6f4ef" font-family="sans-serif" font-size="24" text-anchor="middle" letter-spacing="3">FOTOGRAFÍAS PENDIENTES</text>
+</svg>

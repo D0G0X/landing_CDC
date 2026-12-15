@@ -6,7 +6,7 @@ function request() {
   const data = new FormData()
   for (const [key, value] of Object.entries({
     fullName: " Ana Pérez ", email: "ana@example.com", phone: "+593 99 123 4567",
-    eventType: "Congreso", description: "Dos jornadas de conferencias",
+    eventType: "Congreso", description: "Dos jornadas de conferencias", idempotencyKey: "test-request-001",
   })) data.set(key, value)
   return data
 }

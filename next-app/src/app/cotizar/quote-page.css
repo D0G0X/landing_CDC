@@ -1,0 +1,15 @@
+.quote-standalone { min-height: 100svh; }
+.quote-standalone-section { min-height: 100svh; padding-top: 78px; }
+.quote-standalone .quote-layout { grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr); align-items: start; }
+.quote-standalone-intro { max-width: 420px; margin-top: 28px; color: #ffffffc4; font-size: 14px; line-height: 1.9; }
+.quote-form-panel { padding: clamp(20px, 3vw, 38px); background: #f4f2ee; color: #32363f; }
+.quote-form-panel .quotation-form { max-width: none; margin: 0; }
+.quote-form-panel .quotation-form label { color: #32363f; font-size: 12px; }
+.quote-form-panel .quotation-form :is(input, select, textarea) { border-color: #32363f2b; border-radius: 0; }
+.quote-form-panel .quotation-form button { border: 0; }
+.quote-privacy-note { margin-top: 18px; color: #76726b; font-size: 10px; line-height: 1.7; }
+.quote-back-link { display: inline-flex; margin-top: 30px; color: #fff; font-size: 11px; }
+@media (max-width: 760px) {
+  .quote-standalone .quote-layout { grid-template-columns: 1fr; gap: 32px; }
+  .quote-standalone .quote-layout .story-heading { font-size: clamp(42px, 12vw, 64px); }
+}

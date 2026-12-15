@@ -1,22 +1,21 @@
-# Base de datos de pruebas
+# Esquema de datos de pruebas
 
-El esquema inicial se ejecutó manualmente en Supabase y contiene `events`, `event_images`, `quotations`, `reviews` y `admin_users`. El SQL aprobado por el equipo es la referencia. Antes de cambiarlo, crear una migración versionada en `supabase/migrations` y documentar el cambio.
+El proyecto Supabase se usa como entorno temporal de PostgreSQL y Storage. El esquema original incluye `events`, `event_images`, `quotations`, `reviews` y `admin_users`; `20261215000000_ccp_platform_expansion.sql` amplía el modelo para CCP.
 
-## Relaciones y reglas
+## Módulos y relaciones
 
-- `event_images.event_id → events.id` con borrado en cascada.
-- `event_images.storage_path` identifica el objeto del bucket; no almacenar URLs duplicadas.
-- Índice parcial limita la portada a una imagen por evento.
-- Solo eventos publicados y sus galerías asociadas se leen públicamente. El bucket privado `event-gallery` conserva sus rutas. Next.js sirve cada imagen a través de una ruta que comprueba el evento y el estado de publicación.
-- La galería modifica metadatos mediante una función reservada al cliente de servidor. El orden, la portada y la autorización por estado se comprueban bajo un bloqueo por evento.
-- Cotizaciones nuevas empiezan en `received`; reseñas empiezan en `pending`.
-- La migración `20261211010000_quotation_public_fields.sql` limita la inserción pública a los campos del formulario. El estado, las notas internas y las marcas de tiempo quedan reservados al servidor y a la base.
-- `admin_users.clerk_user_id` identifica al usuario Clerk; no se guardan contraseñas.
+- **Eventos:** `events` y `event_images`. Las imágenes pertenecen a un evento y conservan `storage_path`, texto alternativo, orden y portada. Próximos eventos requieren `is_confirmed`; eventos pasados publicados forman el archivo histórico.
+- **Espacios:** `spaces`, `space_images`, `space_capacities`, `space_documents`. La capacidad pública solo debe mostrar filas verificadas con una nota de fuente.
+- **Catálogo:** `services`, `event_types`, `event_spaces`. No introducir precios ni capacidades no confirmados.
+- **Cotizaciones:** `quotations`, `quotation_spaces`, `quotation_services`, `quotation_status_history`. Las cotizaciones no reservan fecha ni bloquean el calendario.
+- **Reseñas:** `reviews`; la aprobación editorial y la verificación de procedencia son condiciones separadas para la publicación.
+- **Operación:** `visits`, `calendar_entries`. La agenda operativa es privada. La función transaccional valida solapamientos por espacio, incluidos montaje y desmontaje.
+- **Administración:** `admin_users` vincula Clerk con roles autorizados; no almacena contraseñas.
 
-## Estados
+## Seguridad y estados
 
-- Eventos: `draft`, `published`, `hidden`. Los editores gestionan borradores. Los administradores pueden publicar, ocultar y volver a publicar. La publicación requiere una portada y se ejecuta con el mismo bloqueo por evento que las mutaciones de galería.
-- Cotizaciones: `received`, `reviewing`, `quoted`, `accepted`, `rejected`, `closed`.
-- Reseñas: `pending`, `approved`, `rejected`.
+Las rutas públicas consultan solo contenido publicado, público y autorizado. RLS protege las tablas y Storage; Nest utiliza credenciales de servidor después de validar el usuario y su rol. Los formularios públicos validan campos en el servidor, limitan reenvíos y emplean claves de idempotencia.
 
-Las operaciones administrativas requieren autorización comprobada en servidor. No basta con ocultar enlaces o proteger el diseño del panel.
+Estados principales: eventos/espacios/servicios `draft`, `published`, `hidden`; cotizaciones `received`, `reviewing`, `quoted`, `accepted`, `rejected`, `closed`; reseñas `pending`, `approved`, `rejected` más verificación separada; visitas y agenda tienen sus flujos operativos documentados en la migración.
+
+Consulta el SQL versionado para claves, índices, políticas y funciones transaccionales. La migración ampliada aún debe aplicarse manualmente al proyecto de pruebas antes de usar sus módulos dependientes.

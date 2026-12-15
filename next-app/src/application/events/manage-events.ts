@@ -2,7 +2,7 @@ import type { AdminEventsRepository, EventDetails } from "../../domain/repositor
 import type { AdminRole } from "../../domain/repositories/admin-users-repository"
 import type { EventStatus } from "../../domain/entities/event"
 
-export const defaultEventLocation = "Centro de Convenciones ULEAM · Manta"
+export const defaultEventLocation = "Centro de Convenciones del Pacífico · Manta"
 
 export const eventStatusLabels: Record<EventStatus, string> = {
   draft: "Borrador",
@@ -34,6 +34,7 @@ export function readEventDetails(input: FormData): EventDetails {
   const description = textField(input, "description")
   const location = textField(input, "location")
   const eventDate = textField(input, "eventDate") || null
+  const eventEndDate = textField(input, "eventEndDate") || null
   const startTime = textField(input, "startTime") || null
   const endTime = textField(input, "endTime") || null
 
@@ -41,6 +42,8 @@ export function readEventDetails(input: FormData): EventDetails {
     throw new EventInputError("Completa el título, la descripción y el lugar.")
   }
   if (eventDate && !validDate(eventDate)) throw new EventInputError("Ingresa una fecha válida.")
+  if (eventEndDate && !validDate(eventEndDate)) throw new EventInputError("Ingresa una fecha de finalización válida.")
+  if (eventDate && eventEndDate && eventEndDate < eventDate) throw new EventInputError("La fecha de finalización debe ser igual o posterior a la fecha de inicio.")
   if ((startTime && !timePattern.test(startTime)) || (endTime && !timePattern.test(endTime))) {
     throw new EventInputError("Ingresa un horario válido.")
   }
@@ -48,7 +51,7 @@ export function readEventDetails(input: FormData): EventDetails {
     throw new EventInputError("La hora de finalización debe ser posterior a la hora de inicio.")
   }
 
-  return { title, description, location, eventDate, startTime, endTime }
+  return { title, description, location, eventDate, eventEndDate, startTime, endTime }
 }
 
 export function createDraft(repository: AdminEventsRepository, input: FormData): Promise<string> {

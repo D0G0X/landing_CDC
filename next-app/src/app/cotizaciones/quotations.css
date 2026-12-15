@@ -12,3 +12,10 @@
 .quotation-entry summary { cursor: pointer; font-weight: 700; }
 .quotation-description { white-space: pre-wrap; }
 .quotation-pages { margin-block: 1.5rem; }
+.quotation-choice-group { margin-block: 18px; border: 1px solid var(--line); padding: 18px; }
+.quotation-choice-group legend { padding-inline: 8px; font-size: 12px; font-weight: 700; }
+.quotation-choice-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.quotation-choice-list label { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; }
+.quotation-choice-list input { margin-top: 3px; accent-color: var(--accent); }
+.quotation-legal { margin: 14px 0; font-size: 12px; line-height: 1.65; color: var(--muted); }
+.quotation-honeypot { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }

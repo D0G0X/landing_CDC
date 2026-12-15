@@ -229,7 +229,7 @@ export function VirtualTour() {
           <ArrowLeft size={17} /> Volver al inicio
         </a>
         <span className="tour-brand">
-          CCU<span>.</span> <small>ESPACIOS PARA ENCONTRARNOS</small>
+          CCP<span>.</span> <small>ESPACIOS PARA ENCONTRARNOS</small>
         </span>
         <span className="tour-edition">EXPERIENCIA VIRTUAL / 01</span>
       </header>

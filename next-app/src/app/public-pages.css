@@ -1,0 +1,41 @@
+.public-page { background:#f6f4ef; color:#202125; min-height:100vh; }
+.public-site-header { position:sticky; top:0; z-index:20; background:#22252b; color:#f6f4ef; }
+.public-site-header .header-inner { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+.public-site-header .brand-copy { display:flex; flex-direction:column; gap:5px; letter-spacing:.12em; font-size:11px; }
+.public-site-header .brand-copy small { color:#c8b28c; font-size:9px; letter-spacing:.22em; }
+.public-site-header nav { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; }
+.public-site-header nav a { color:#eeeae3; text-decoration:none; font-size:12px; }
+.public-site-header nav a:hover,.public-site-header nav a:focus-visible { color:#d0b17a; }
+.public-site-header .header-cta { flex:0 0 auto; }
+.public-page-main { min-height:62vh; padding-block:clamp(54px,9vw,112px) 100px; }
+.public-page-heading { max-width:860px; margin-bottom:54px; }
+.public-page-heading h1 { max-width:900px; margin:18px 0; font-size:clamp(44px,8vw,96px); line-height:.98; letter-spacing:-.065em; font-weight:500; }
+.public-page-heading > p:last-child { max-width:700px; color:#68655f; font-size:18px; line-height:1.7; }
+.public-content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.public-content-card { background:#e9e6df; padding:clamp(24px,4vw,44px); min-height:210px; }
+.public-content-card h2,.public-content-card h3 { font-size:clamp(23px,3vw,36px); letter-spacing:-.035em; font-weight:500; }
+.public-content-card p { max-width:64ch; color:#66615a; line-height:1.75; }
+.public-content-card a { display:inline-flex; gap:10px; color:#292a2e; margin-top:14px; }
+.public-pending { background:#e9e6df; padding:36px; margin-block:22px; max-width:760px; }
+.public-pending>span { color:#a8895a; font-size:22px; }
+.public-pending h2 { margin:12px 0 8px; font-size:25px; font-weight:500; }
+.public-pending p { color:#67635d; line-height:1.7; }
+.public-site-footer { background:#22252b; color:#f3f1ec; padding:40px 0; }
+.public-footer-inner { display:grid; grid-template-columns:1fr auto auto; gap:38px; align-items:end; }
+.public-footer-inner p,.public-footer-inner small,.public-footer-inner span { color:#b5b2ac; font-size:12px; }
+.public-footer-inner>div:nth-child(2) { display:grid; gap:8px; }
+.public-footer-inner a { color:#ded3bd; font-size:13px; }
+.public-map-frame { width:100%; min-height:340px; border:0; filter:grayscale(.3); }
+.public-note { color:#777169; font-size:13px; line-height:1.65; }
+.public-event-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.public-explore-video { width:100%; display:block; background:#202125; aspect-ratio:16/9; object-fit:cover; }
+.public-photo { display:block; width:100%; height:auto; }
+.public-service-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.public-service-item { padding:24px; border-top:1px solid #cfcac0; }
+.public-service-image { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; margin-bottom:20px; }
+.public-service-item h3 { font-size:19px; font-weight:500; }
+.public-section { margin-top:64px; }
+.public-section > h2 { font-size:clamp(28px,4vw,48px); font-weight:500; letter-spacing:-.04em; }
+@media(max-width:900px){.public-site-header .header-inner{flex-wrap:wrap;padding-block:16px}.public-site-header nav{order:3;width:100%;justify-content:flex-start;overflow:auto;padding-bottom:4px}.public-site-header .header-cta{margin-left:auto}.public-footer-inner{grid-template-columns:1fr 1fr}.public-footer-inner>small{grid-column:1/-1}.public-service-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.public-event-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.public-site-header nav{gap:14px}.public-site-header nav a{white-space:nowrap}.public-content-grid,.public-event-list,.public-service-list{grid-template-columns:1fr}.public-footer-inner{grid-template-columns:1fr}.public-footer-inner>small{grid-column:auto}}

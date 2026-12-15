@@ -26,6 +26,7 @@ export function EventForm({ event, editable = true }: { event?: EventRecord; edi
         <label>Lugar<input name="location" defaultValue={event?.location ?? defaultEventLocation} required /></label>
         <div className="event-admin-schedule">
           <label>Fecha<input name="eventDate" type="date" defaultValue={event?.eventDate ?? ""} /></label>
+          <label>Fecha de finalización<input name="eventEndDate" type="date" defaultValue={event?.eventEndDate ?? ""} /></label>
           <label>Hora de inicio<input name="startTime" type="time" defaultValue={event?.startTime?.slice(0, 5) ?? ""} /></label>
           <label>Hora de finalización<input name="endTime" type="time" defaultValue={event?.endTime?.slice(0, 5) ?? ""} /></label>
         </div>

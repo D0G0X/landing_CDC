@@ -1,42 +1,58 @@
-# CCU ULEAM · Aplicación Next.js
+# Centro de Convenciones del Pacífico · ULEAM
 
-Base nueva para migrar gradualmente el sitio Vite hacia Next.js App Router. La aplicación anterior permanece en la raíz del repositorio y no se modifica.
+Aplicación web con Next.js App Router. Next.js entrega la interfaz y las acciones de servidor; NestJS expone la API y concentra el acceso a Supabase. El sitio React/Vite original se conserva en la raíz para referencia y transición visual.
 
 ## Requisitos
 
-- Node.js 20.9 o superior.
-- pnpm 9 o superior.
-- Proyecto de pruebas Supabase con el esquema SQL del prompt maestro aplicado.
+- Node.js 20.9 o superior y pnpm 9 o superior.
+- Proyecto de Supabase para pruebas.
+- API NestJS iniciada en `http://localhost:4000/api`.
+- Variables de Clerk para autenticación del personal.
 
 ## Inicio local
 
-```bash
-cd next-app
+```powershell
+cd nest-api
+Copy-Item .env.example .env
 pnpm install
-Copy-Item .env.example .env.local
 pnpm dev
 ```
 
-Configura en `.env.local` las variables de Supabase y Clerk descritas en `.env.example`. El panel requiere un usuario activo en `public.admin_users`. `.env.local` está excluido de Git.
+En otra terminal:
+
+```powershell
+cd next-app
+Copy-Item .env.example .env.local
+pnpm install
+pnpm dev
+```
+
+Completa los archivos de entorno con credenciales de desarrollo. `SUPABASE_SECRET_KEY` solo va en `nest-api/.env`; nunca la incluyas en Next.js, Vite, el navegador ni Git. Para las rutas públicas, configura `NEXT_PUBLIC_SITE_URL` solo cuando exista un dominio aprobado.
+
+## Migración de base de datos
+
+Las migraciones SQL están en `supabase/migrations`. La ampliación CCP está en `20261215000000_ccp_platform_expansion.sql` y debe revisarse y ejecutarse manualmente en el proyecto Supabase de pruebas antes de usar los módulos nuevos. La aplicación no ejecuta SQL automáticamente. Lee `docs/MIGRACION_SUPABASE.md`; no apliques cambios a producción sin revisión y respaldo.
 
 ## Arquitectura
 
-- `src/domain`: entidades y contratos independientes de proveedores.
-- `src/application`: casos de uso que orquestan el dominio.
-- `src/infrastructure`: adaptadores concretos de Supabase y Storage.
-- `src/app`: rutas y presentación de Next.js App Router.
-- `supabase/migrations`: cambios versionados del esquema de pruebas.
-- `docs`: decisiones, contratos y guías del equipo.
+- `src/domain`: entidades y contratos de repositorio.
+- `src/application`: casos de uso y validaciones.
+- `src/infrastructure/api`: adaptadores HTTP hacia NestJS.
+- `src/app`: páginas, acciones de servidor y componentes Next.
+- `../nest-api/src`: controladores, servicios y conexión con Supabase/Clerk.
+- `supabase/migrations`: esquema versionado.
 
-Los componentes de presentación no consultan Supabase directamente. Los servicios reciben contratos; las implementaciones del proveedor quedan en infraestructura para facilitar una futura sustitución.
+La interfaz pública incluye inicio, conócenos, espacios, eventos, servicios, explora y contacto. Administración protegida por Clerk ofrece gestión de eventos e imágenes, espacios, servicios, cotizaciones, reseñas, visitas, calendario y usuarios permitidos. En `/eventos`, los encuentros realizados se conservan en el archivo; los próximos solo se muestran cuando están confirmados.
 
-## Estado actual
+## Verificación local
 
-- Gestión de eventos y galería en `/admin/eventos`. La portada de Next.js muestra los próximos eventos publicados y el archivo de encuentros con una ficha y galería por evento.
-- Contratos de eventos, fotos, cotizaciones, reseñas, usuarios admin, autenticación y Storage.
-- Autenticación con Clerk (`middleware.ts`, `/sign-in`, `/acceso-denegado`) y protección de `/admin` validada contra `admin_users` en PostgreSQL/Supabase (`requireAdminPage` / `requireAdminAction`).
-- No se modifica ni se elimina la aplicación Vite existente.
-- La home de `next-app` es un esqueleto provisional de migración; el diseño final sigue en la app Vite (raíz).
-- Si ves "Evento de prueba" en la home, es una fila temporal en `events` de Supabase que debe borrarse o pasarse a `draft`.
+```powershell
+pnpm typecheck
+pnpm build
+```
 
-Consulta `docs/` para el modelo de datos y el plan de migración.
+Ejecuta cada comando dentro de `next-app` o `nest-api` según el paquete. Revisa `docs/GUIA_DE_DESARROLLO.md` y `docs/DATOS_PENDIENTES.md` para limitaciones y datos que la institución debe confirmar.
+
+## Importar fotos del archivo de eventos
+
+Coloca cada evento en una subcarpeta de `RECURSOSEVENT` en la raíz del repositorio. Ejecuta `pnpm events:import` desde `next-app`; el script procesa JPG/JPEG/PNG/WebP a WebP optimizado y actualiza el manifiesto público de archivo fotográfico. No inventa fecha, sede ni descripción institucional. Estos cuatro eventos locales sirven para la galería pública y aún no son registros administrables de Supabase; su alta en la base y su publicación oficial requieren revisar esos datos y usar el flujo de administración.

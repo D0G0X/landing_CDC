@@ -1,38 +1,34 @@
 import "server-only"
 import type { AdminQuotationsRepository, QuotationsRepository } from "@/domain/repositories/quotations-repository"
-import { SupabaseQuotationsRepository } from "@/infrastructure/database/supabase/quotations-repository"
 
 import type { AdminEventsRepository } from "@/domain/repositories/admin-events-repository"
 import type { AdminEventImagesRepository } from "@/domain/repositories/event-images-repository"
 import type { EventsRepository } from "@/domain/repositories/events-repository"
 import { ClerkAuthProvider } from "@/infrastructure/auth/clerk-auth-provider"
-import { SupabaseAdminUsersRepository } from "@/infrastructure/database/supabase/admin-users-repository"
-import { SupabaseEventsRepository } from "@/infrastructure/database/supabase/events-repository"
-import { SupabaseReviewsRepository } from "@/infrastructure/database/supabase/reviews-repository"
-import { SupabaseStorageProvider } from "@/infrastructure/storage/supabase/storage-provider"
+import { NestAdminUsersRepository, NestEventsRepository, NestQuotationsRepository, NestReviewsRepository, NestStorageProvider } from "@/infrastructure/api/nest-repositories"
 
 export function getEventsRepository(): EventsRepository {
-  return new SupabaseEventsRepository()
+  return new NestEventsRepository()
 }
 
 export function getAdminEventsRepository(): AdminEventsRepository {
-  return new SupabaseEventsRepository()
+  return new NestEventsRepository()
 }
 
 export function getAdminEventImagesRepository(): AdminEventImagesRepository {
-  return new SupabaseEventsRepository()
+  return new NestEventsRepository()
 }
 
 export function getEventPhotoStorage() {
-  return new SupabaseStorageProvider()
+  return new NestStorageProvider()
 }
 
 export function getReviewsRepository() {
-  return new SupabaseReviewsRepository()
+  return new NestReviewsRepository()
 }
 
 export function getAdminUsersRepository() {
-  return new SupabaseAdminUsersRepository()
+  return new NestAdminUsersRepository()
 }
 
 export function getAuthProvider() {
@@ -40,9 +36,9 @@ export function getAuthProvider() {
 }
 
 export function getQuotationsRepository(): QuotationsRepository {
-  return new SupabaseQuotationsRepository()
+  return new NestQuotationsRepository()
 }
 
 export function getAdminQuotationsRepository(): AdminQuotationsRepository {
-  return new SupabaseQuotationsRepository()
+  return new NestQuotationsRepository()
 }

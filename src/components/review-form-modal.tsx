@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react"
-import {
-  REVIEW_COMMENT_MAX,
-  REVIEW_NAME_MAX,
-  submitReview,
-  type ReviewSubmission,
-} from "../lib/reviews"
+const REVIEW_NAME_MAX = 100
+const REVIEW_COMMENT_MAX = 2000
+
+type ReviewSubmission = { fullName: string; rating: number; comment: string }
+type SubmitReview = (input: ReviewSubmission, options?: { honeypot?: string }) => Promise<void>
 
 type SubmitStatus = "idle" | "submitting" | "success"
 
@@ -20,7 +19,7 @@ function initialsOf(fullName: string): string {
   )
 }
 
-export function ReviewFormModal({ onClose }: { onClose: () => void }) {
+export function ReviewFormModal({ onClose, submitReview }: { onClose: () => void; submitReview: SubmitReview }) {
   const [fullName, setFullName] = useState("")
   const [rating, setRating] = useState(0)
   const [comment, setComment] = useState("")
@@ -103,7 +102,7 @@ export function ReviewFormModal({ onClose }: { onClose: () => void }) {
             <h3>Gracias por contarnos.</h3>
             <p>
               Tu reseña fue recibida y aparecerá en el sitio una vez que el
-              equipo del CCU la revise.
+              equipo del Centro de Convenciones del Pacífico la revise.
             </p>
             <button
               type="button"

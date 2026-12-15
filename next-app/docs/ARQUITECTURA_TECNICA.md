@@ -1,35 +1,31 @@
 # Arquitectura técnica
 
-## Objetivo
-
-Construir una aplicación Next.js modular para el Centro de Convenciones ULEAM y usar Supabase solo como adaptador temporal de persistencia y almacenamiento. La interfaz no conoce SDKs del proveedor.
-
-## Capas y dependencias
+## Componentes
 
 ```text
-App Router / Presentación → Aplicación → Contratos de Dominio
-                                      ↑
-                           Infraestructura implementa contratos
+Navegador → Next.js (App Router / BFF) → NestJS API → Supabase (PostgreSQL + Storage)
+                    │                         │
+                 Clerk UI               Clerk JWT + allowlist admin_users
 ```
 
-- **Presentación:** `src/app`; Server Components y componentes visuales.
-- **Aplicación:** casos de uso sin dependencias de Next.js o Supabase.
-- **Dominio:** entidades, estados y contratos de repositorios.
-- **Infraestructura:** adaptadores Supabase y Storage. La integración de Clerk pertenece al módulo de autenticación.
+- **Next.js:** páginas públicas, renderizado, acciones y rutas proxy. Sus repositorios HTTP están en `src/infrastructure/api`.
+- **Dominio y aplicación Next:** entidades, interfaces y validaciones independientes de la interfaz en `src/domain` y `src/application`.
+- **NestJS:** validación de solicitudes, reglas de negocio y control de permisos para las operaciones HTTP. Supabase se conecta desde servicios e infraestructura del API.
+- **Supabase:** PostgreSQL de pruebas y Storage. Clerk autentica a los administradores; `admin_users` concede roles `admin` o `editor` a identidades existentes.
+- **Vite:** aplicación anterior conservada en la raíz como referencia visual. No es el servidor de la nueva aplicación.
 
-Las dependencias apuntan hacia el dominio. No se deben importar `@supabase/*` desde páginas, componentes ni casos de uso.
+## Límite de la independencia del proveedor
 
-## Proveedores
+La interfaz Next no importa el SDK de Supabase y consume NestJS por contratos HTTP. Sin embargo, varios servicios Nest todavía usan `SupabaseService` directamente. Por ello, la capa de dominio/aplicación de Nest aún no es independiente del proveedor; sustituir Supabase requerirá extraer puertos y adaptadores dentro del API. No se debe describir el backend actual como completamente agnóstico a la base de datos.
 
-- Supabase usa publishable key para consultas públicas sujetas a RLS.
-- La clave secreta solo puede existir en procesos servidor que verifiquen la autorización antes de cada operación privilegiada.
-- El contrato `AdminUsersRepository` permite consultar la autorización del personal; el responsable de autenticación implementará su adaptador.
-- `FileStorageProvider` aísla las operaciones del bucket `event-gallery`.
+## Autorización
 
-## Fallos y observabilidad
+Clerk comprueba la sesión en Next y Nest verifica el token en cada ruta administrativa. La allowlist `admin_users` determina si la identidad está activa y su rol. El middleware de Next mejora la navegación, pero no reemplaza la comprobación en el API. Las claves privadas permanecen en variables de servidor.
 
-Los adaptadores convierten errores del proveedor a errores con contexto del módulo. Las páginas no deben mostrar mensajes internos ni credenciales al usuario final. Agregar logging estructurado cuando se implementen los formularios.
+## Manejo de errores
 
-## Migración futura
+Las rutas públicas responden con estados vacíos o mensajes sencillos si el API está temporalmente fuera de línea. Los logs del servidor mantienen el contexto técnico; nunca se muestran credenciales ni errores SQL al usuario. Hay que configurar un dominio público aprobado en `NEXT_PUBLIC_SITE_URL` para generar sitemap y URLs canónicas.
 
-Conservar entidades y contratos. Reemplazar adaptadores en `src/infrastructure`, migrar datos/archivos y cambiar variables de entorno. Revisar `MIGRACION_SUPABASE.md`.
+## Evolución
+
+La migración Supabase es manual y aditiva. El cambio de proveedor y la extracción de puertos en Nest están pendientes. Consulta `MIGRACION_SUPABASE.md`, `DATOS_PENDIENTES.md` y `PLAN_DE_IMPLEMENTACION.md`.

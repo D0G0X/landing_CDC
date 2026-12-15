@@ -13,11 +13,11 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
         <div className="editorial-topbar-inner">
           <Link className="brand-mark-group" href="/admin">
             <span className="brand-mark" aria-hidden="true">
-              CCU
+              CCP
               <span />
             </span>
             <span className="brand-title">
-              <strong>CCU ULEAM · Admin</strong>
+              <strong>CCP · ULEAM · Admin</strong>
               <small>Panel de gestión</small>
             </span>
           </Link>
@@ -26,6 +26,13 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
             <Link href="/admin/eventos">Eventos</Link>
             <Link href="/admin/cotizaciones">Cotizaciones</Link>
             <Link href="/admin/resenas">Reseñas</Link>
+            <Link href="/admin/visitas">Visitas</Link>
+            <Link href="/admin/espacios">Espacios</Link>
+            <Link href="/admin/servicios">Servicios</Link>
+            <Link href="/admin/tipologias">Tipologías</Link>
+            <Link href="/admin/auditoria">Auditoría</Link>
+            <Link href="/admin/calendario">Calendario</Link>
+            <Link href="/admin/usuarios">Usuarios</Link>
             <Link href="/">Sitio público</Link>
           </nav>
           <div className="admin-user-bar">

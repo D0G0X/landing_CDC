@@ -1,2 +1,2 @@
-export const homeUrl = import.meta.env.BASE_URL
-export const tourUrl = `${homeUrl}experiencia-360/`
+export const homeUrl = "/"
+export const tourUrl = "/experiencia-360/"
