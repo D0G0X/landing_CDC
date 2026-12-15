@@ -1,4 +1,5 @@
 import { UserButton } from "@clerk/nextjs"
+import ClerkLayout from "../clerk-layout"
 import Link from "next/link"
 import { requireAdminPage } from "@/lib/admin-guard"
 
@@ -8,7 +9,7 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
   const admin = await requireAdminPage()
 
   return (
-    <>
+    <ClerkLayout>
       <header className="editorial-topbar">
         <div className="editorial-topbar-inner">
           <Link className="brand-mark-group" href="/admin">
@@ -45,6 +46,6 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
         </div>
       </header>
       <main className="shell">{children}</main>
-    </>
+    </ClerkLayout>
   )
 }
