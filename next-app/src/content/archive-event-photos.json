@@ -2,7 +2,7 @@
   {
     "title": "I Congreso Internacional de Educación Emocional 2026",
     "slug": "i-congreso-internacional-de-educacion-emocional-2026",
-    "description": "Galería fotográfica de I Congreso Internacional de Educación Emocional 2026. La fecha y la sede exactas están pendientes de confirmación.",
+    "description": "Galería fotográfica de I Congreso Internacional de Educación Emocional 2026.",
     "date": null,
     "location": "Fecha y sede por confirmar",
     "photos": [
@@ -53,9 +53,46 @@
     ]
   },
   {
+    "title": "II Cumbre Mundial Gastronómica 2026",
+    "slug": "ii-cumbre-mundial-gastronomica-2026",
+    "description": "Galería fotográfica de II Cumbre Mundial Gastronómica 2026.",
+    "date": "2026-10-21",
+    "location": "Sede por confirmar",
+    "photos": [
+      {
+        "src": "/media/events/ii-cumbre-mundial-gastronomica-2026/01-cumbre.webp",
+        "alt": "Fotografía 1 del evento II Cumbre Mundial Gastronómica 2026"
+      },
+      {
+        "src": "/media/events/ii-cumbre-mundial-gastronomica-2026/02-cacao.webp",
+        "alt": "Fotografía 2 del evento II Cumbre Mundial Gastronómica 2026"
+      },
+      {
+        "src": "/media/events/ii-cumbre-mundial-gastronomica-2026/03-chef.webp",
+        "alt": "Fotografía 3 del evento II Cumbre Mundial Gastronómica 2026"
+      },
+      {
+        "src": "/media/events/ii-cumbre-mundial-gastronomica-2026/04-entrada.webp",
+        "alt": "Fotografía 4 del evento II Cumbre Mundial Gastronómica 2026"
+      },
+      {
+        "src": "/media/events/ii-cumbre-mundial-gastronomica-2026/05-puestos.webp",
+        "alt": "Fotografía 5 del evento II Cumbre Mundial Gastronómica 2026"
+      },
+      {
+        "src": "/media/events/ii-cumbre-mundial-gastronomica-2026/06-conferencia.webp",
+        "alt": "Fotografía 6 del evento II Cumbre Mundial Gastronómica 2026"
+      },
+      {
+        "src": "/media/events/ii-cumbre-mundial-gastronomica-2026/07-audiencia.webp",
+        "alt": "Fotografía 7 del evento II Cumbre Mundial Gastronómica 2026"
+      }
+    ]
+  },
+  {
     "title": "III Congreso Internacional de Pedagogía Runachay 2026",
     "slug": "iii-congreso-internacional-de-pedagogia-runachay-2026",
-    "description": "Galería fotográfica de III Congreso Internacional de Pedagogía Runachay 2026. La fecha y la sede exactas están pendientes de confirmación.",
+    "description": "Galería fotográfica de III Congreso Internacional de Pedagogía Runachay 2026.",
     "date": null,
     "location": "Fecha y sede por confirmar",
     "photos": [
@@ -96,7 +133,7 @@
   {
     "title": "Sesión solemne por el aniversario 41 de la ULEAM",
     "slug": "sesion-solemne-por-aniversario-41-de-la-uleam",
-    "description": "Galería fotográfica de Sesión solemne por el aniversario 41 de la ULEAM. La fecha y la sede exactas están pendientes de confirmación.",
+    "description": "Galería fotográfica de Sesión solemne por el aniversario 41 de la ULEAM.",
     "date": null,
     "location": "Fecha y sede por confirmar",
     "photos": [
@@ -137,7 +174,7 @@
   {
     "title": "XXVI Juegos Interprofesionales “Copa Marcos Zambrano”",
     "slug": "xxvi-juegos-interprofesionales-copa-marcos-zambrano",
-    "description": "Galería fotográfica de XXVI Juegos Interprofesionales “Copa Marcos Zambrano”. La fecha y la sede exactas están pendientes de confirmación.",
+    "description": "Galería fotográfica de XXVI Juegos Interprofesionales “Copa Marcos Zambrano”.",
     "date": null,
     "location": "Fecha y sede por confirmar",
     "photos": [

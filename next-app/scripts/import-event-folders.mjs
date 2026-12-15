@@ -16,6 +16,9 @@ const titleOverrides = new Map([
   ["Sesión solemne por aniversario 41 de la ULEAM", "Sesión solemne por el aniversario 41 de la ULEAM"],
   ["XXVI juegos interprofesionales “Copa Marcos Zambrano”", "XXVI Juegos Interprofesionales “Copa Marcos Zambrano”"],
 ])
+const metadataOverrides = new Map([
+  ["II Cumbre Mundial Gastronómica 2026", { date: "2026-10-21", location: "Sede por confirmar" }],
+])
 
 function slugify(value) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
@@ -30,6 +33,7 @@ const manifest = []
 
 for (const folder of folders) {
   const title = titleOverrides.get(folder.name) ?? folder.name
+  const metadata = metadataOverrides.get(folder.name)
   const slug = slugify(folder.name)
   const sourceFolder = join(sourceDirectory, folder.name)
   const destinationFolder = join(outputDirectory, slug)
@@ -41,7 +45,10 @@ for (const folder of folders) {
 
   for (let index = 0; index < files.length; index += 1) {
     const file = files[index]
-    const outputName = `${String(index + 1).padStart(2, "0")}-${slugify(basename(file.name, extname(file.name)))}.webp`
+    const baseName = basename(file.name, extname(file.name))
+    const outputName = /^\d{2}-/.test(baseName)
+      ? `${slugify(baseName)}.webp`
+      : `${String(index + 1).padStart(2, "0")}-${slugify(baseName)}.webp`
     const outputPath = join(destinationFolder, outputName)
     await sharp(join(sourceFolder, file.name)).rotate()
       .resize({ width: 1920, height: 1280, fit: "inside", withoutEnlargement: true })
@@ -52,9 +59,9 @@ for (const folder of folders) {
   manifest.push({
     title,
     slug,
-    description: `Galería fotográfica de ${title}. La fecha y la sede exactas están pendientes de confirmación.`,
-    date: null,
-    location: "Fecha y sede por confirmar",
+    description: `Galería fotográfica de ${title}.`,
+    date: metadata?.date ?? null,
+    location: metadata?.location ?? "Fecha y sede por confirmar",
     photos,
   })
 }

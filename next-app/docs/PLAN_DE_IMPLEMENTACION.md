@@ -22,7 +22,7 @@
 ## Estado verificado en esta entrega
 
 - Las migraciones de expansión, auditoría y consistencia de reservas ya están aplicadas en el proyecto Supabase de pruebas.
-- El archivo histórico se importó a Supabase: cuatro eventos y 37 fotografías, con fechas y sedes pendientes de validación institucional.
+- El archivo histórico se importó a Supabase: cinco eventos y 44 fotografías. La II Cumbre Mundial Gastronómica está registrada para el 21 de octubre de 2026; su sede está pendiente de confirmar. Los otros cuatro eventos aún requieren fechas/sedes validadas.
 - Se completaron en Nest los editores de imágenes de servicios y tipos de evento, confirmación de reservas desde cotizaciones aceptadas, métricas y consulta de auditoría.
 - `tsc --noEmit` pasa en `next-app` y `nest-api`; `nest build` pasa. No se ejecutó el build de Next porque el servidor de desarrollo activo comparte la caché `.next`.
 - Clerk no se configuró ni se verificaron rutas que dependan de sus credenciales.
