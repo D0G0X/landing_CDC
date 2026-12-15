@@ -7,11 +7,18 @@ const nextConfig: NextConfig = {
   webpack(config) {
     // The landing UI is shared from ../src. Vercel/pnpm may install dependencies
     // in this app or at the repository root, so include both locations.
+    const appNodeModules = path.resolve(process.cwd(), "node_modules")
     config.resolve.modules = [
-      path.resolve(process.cwd(), "node_modules"),
+      appNodeModules,
       path.resolve(process.cwd(), "..", "node_modules"),
       ...(config.resolve.modules ?? []),
     ]
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "cobe$": path.join(appNodeModules, "cobe"),
+      "lucide-react$": path.join(appNodeModules, "lucide-react"),
+      "three$": path.join(appNodeModules, "three"),
+    }
     return config
   },
 }
