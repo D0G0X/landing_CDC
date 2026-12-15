@@ -124,23 +124,81 @@ a {
   letter-spacing: -0.05em;
 }
 
+.event-public-section h3 {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 600;
+  margin-block: 24px 16px;
+}
+
 .event-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 18px;
 }
 
 .event-card {
-  padding: 24px;
-  background: var(--paper-soft);
+  overflow: hidden;
+  background: var(--surface);
   border: 1px solid var(--line);
 }
 
 .event-card img {
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
+
+.event-card-body { padding: clamp(16px, 3vw, 24px); }
+.event-card-body h4 { margin: 10px 0; font-size: 23px; overflow-wrap: anywhere; }
+.event-card-body h4 a { text-decoration: underline; text-underline-offset: 4px; }
+.event-card-location { margin: 12px 0 0; font-size: 13px; }
+.event-card-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.event-schedule { margin: 0; color: #765c35; font-size: 13px; font-weight: 700; }
+
+.public-event-detail { padding-bottom: 64px; }
+.public-event-intro { max-width: 760px; padding-block: 42px; }
+.public-event-intro h1 {
+  margin: 24px 0 14px;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(38px, 7vw, 76px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.public-event-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.public-event-gallery figure { margin: 0; }
+.public-event-main-photo {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  object-fit: contain;
+  background: var(--paper-soft);
+}
+
+.public-event-gallery figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; }
+.public-event-thumbnails { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 14px 0 0; }
+.public-event-thumbnails button {
+  display: block;
+  padding: 3px;
+  border: 2px solid transparent;
+  background: var(--surface);
+  cursor: pointer;
+}
+.public-event-thumbnails button[aria-pressed="true"] { border-color: var(--ink); }
+.public-event-thumbnails img { display: block; width: clamp(52px, 12vw, 100px); height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 
 .muted {
   color: var(--muted);

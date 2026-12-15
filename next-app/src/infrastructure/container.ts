@@ -1,15 +1,27 @@
 import "server-only"
-
+import type { AdminEventsRepository } from "@/domain/repositories/admin-events-repository"
+import type { AdminEventImagesRepository } from "@/domain/repositories/event-images-repository"
+import type { EventsRepository } from "@/domain/repositories/events-repository"
 import { ClerkAuthProvider } from "@/infrastructure/auth/clerk-auth-provider"
-
 import { SupabaseAdminUsersRepository } from "@/infrastructure/database/supabase/admin-users-repository"
-
 import { SupabaseEventsRepository } from "@/infrastructure/database/supabase/events-repository"
-
 import { SupabaseReviewsRepository } from "@/infrastructure/database/supabase/reviews-repository"
+import { SupabaseStorageProvider } from "@/infrastructure/storage/supabase/storage-provider"
 
-export function getEventsRepository() {
+export function getEventsRepository(): EventsRepository {
   return new SupabaseEventsRepository()
+}
+
+export function getAdminEventsRepository(): AdminEventsRepository {
+  return new SupabaseEventsRepository()
+}
+
+export function getAdminEventImagesRepository(): AdminEventImagesRepository {
+  return new SupabaseEventsRepository()
+}
+
+export function getEventPhotoStorage() {
+  return new SupabaseStorageProvider()
 }
 
 export function getReviewsRepository() {
