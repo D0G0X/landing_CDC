@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { QuotationForm } from "./cotizaciones/quotation-form"
 import { listPublishedEvents } from "@/application/events/list-published-events"
 import { groupPublishedEvents } from "@/application/events/public-event-schedule"
 import { getEventsRepository } from "@/infrastructure/container"
@@ -54,7 +55,7 @@ export default async function HomePage() {
       </section>
       <section id="cotizar" className="section">
         <p className="eyebrow">El siguiente encuentro</p><h2>Cuéntanos tu idea.</h2>
-        <p className="muted">El formulario de cotización se implementará como un módulo independiente y guardará las solicitudes para el equipo.</p>
+        <QuotationForm />
       </section>
       <footer>© {new Date().getFullYear()} Centro de Convenciones ULEAM · Manta, Manabí</footer>
     </main>
