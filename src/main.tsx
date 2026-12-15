@@ -2,15 +2,15 @@ import React from "react"
 
 import ReactDOM from "react-dom/client"
 
-import App from "./App"
+import App from "../next-app/src/landing/App"
 import { fetchApprovedReviews, submitReview } from "./lib/reviews"
 
 import "./index.css"
-import "./components/uleam-sections.css"
-import "./landing.css"
+import "../next-app/src/landing/components/uleam-sections.css"
+import "../next-app/src/landing/landing.css"
 
 const VirtualTour = React.lazy(() =>
-  import("./components/virtual-tour").then((module) => ({
+  import("../next-app/src/landing/components/virtual-tour").then((module) => ({
     default: module.VirtualTour,
   })),
 )

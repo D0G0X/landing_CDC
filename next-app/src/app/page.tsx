@@ -4,7 +4,7 @@ import type { EventRecord } from "@/domain/entities/event"
 import { listPublishedEvents } from "@/application/events/list-published-events"
 import { getEventsRepository } from "@/infrastructure/container"
 import { LandingClient } from "./landing-client"
-import type { LandingEvent } from "../../../src/App"
+import type { LandingEvent } from "@/landing/App"
 import { archivePhotoEventSlugs, mergeArchivePhotoEvents } from "@/content/archive-event-photos"
 
 export const dynamic = "force-dynamic"

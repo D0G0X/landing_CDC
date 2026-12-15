@@ -155,3 +155,4 @@ public/media/uleam-project-film-new.mp4 -filter -diff -merge
 
 # Keep website assets in regular Git storage; the repository's LFS quota is exhausted.
 src/assets/**        -filter -diff -merge -text
+next-app/src/landing/assets/** -filter -diff -merge -text

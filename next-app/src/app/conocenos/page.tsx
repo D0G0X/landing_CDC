@@ -1,6 +1,6 @@
 import Image from "next/image"
 import type { Metadata } from "next"
-import centerImage from "../../../../src/assets/uleam-convention-center-hero.jpeg"
+import centerImage from "@/landing/assets/uleam-convention-center-hero.jpeg"
 import { PublicPage } from "../public-site"
 
 export const metadata: Metadata = {

@@ -1,9 +1,9 @@
 "use client"
 
-import LandingPage, { type LandingEvent } from "../../../src/App"
+import LandingPage, { type LandingEvent } from "@/landing/App"
 import Image from "next/image"
-import type { LandingImageProps } from "../../../src/App"
-import type { PublicReview, ReviewSubmission } from "../../../src/lib/review-types"
+import type { LandingImageProps } from "@/landing/App"
+import type { PublicReview, ReviewSubmission } from "@/landing/lib/review-types"
 
 async function loadApprovedReviews(): Promise<PublicReview[]> {
   const response = await fetch("/api/reviews", { cache: "no-store" })

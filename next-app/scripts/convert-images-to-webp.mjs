@@ -2,7 +2,7 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import sharp from "sharp"
 
-const root = path.resolve(process.argv[2] ?? "../src/assets")
+const root = path.resolve(process.argv[2] ?? "src/landing/assets")
 const output = path.resolve(process.argv[3] ?? "public/images/optimized")
 const profile = process.argv[4] ?? "gallery"
 const profiles = {

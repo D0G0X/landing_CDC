@@ -3,8 +3,8 @@ import { ClerkProvider } from "@clerk/nextjs"
 import type { Metadata } from "next"
 import "./globals.css"
 import "./public-pages.css"
-import "../../../src/landing.css"
-import "../../../src/components/uleam-sections.css"
+import "@/landing/landing.css"
+import "@/landing/components/uleam-sections.css"
 
 export const metadata: Metadata = {
   title: "Centro de Convenciones del Pacífico | ULEAM",

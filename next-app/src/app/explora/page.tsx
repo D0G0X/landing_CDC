@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import heroImage from "../../../../src/assets/uleam-convention-center-hero.jpeg"
+import heroImage from "@/landing/assets/uleam-convention-center-hero.jpeg"
 import { PublicPage, PendingContent } from "../public-site"
 import { VisitRequestForm } from "../visitas/visit-form"
 
