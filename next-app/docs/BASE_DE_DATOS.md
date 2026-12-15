@@ -1,0 +1,20 @@
+# Base de datos de pruebas
+
+El esquema inicial se ejecutó manualmente en Supabase y contiene `events`, `event_images`, `quotations`, `reviews` y `admin_users`. El SQL aprobado por el equipo es la referencia. Antes de cambiarlo, crear una migración versionada en `supabase/migrations` y documentar el cambio.
+
+## Relaciones y reglas
+
+- `event_images.event_id → events.id` con borrado en cascada.
+- `event_images.storage_path` identifica el objeto del bucket; no almacenar URLs duplicadas.
+- Índice parcial limita la portada a una imagen por evento.
+- Solo eventos publicados y sus galerías asociadas se leen públicamente.
+- Cotizaciones nuevas empiezan en `received`; reseñas empiezan en `pending`.
+- `admin_users.clerk_user_id` identifica al usuario Clerk; no se guardan contraseñas.
+
+## Estados
+
+- Eventos: `draft`, `published`, `hidden`.
+- Cotizaciones: `received`, `reviewing`, `quoted`, `accepted`, `rejected`, `closed`.
+- Reseñas: `pending`, `approved`, `rejected`.
+
+Las operaciones administrativas requieren autorización comprobada en servidor. No basta con ocultar enlaces o proteger el diseño del panel.

@@ -1,6 +1,8 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react"
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { UleamGlobe } from "./components/uleam-globe"
 import { ReviewMarquee } from "./components/review-marquee"
+import { ReviewFormModal } from "./components/review-form-modal"
+import { fetchApprovedReviews, type PublicReview } from "./lib/reviews"
 import { tourUrl } from "./lib/navigation"
 import { useHeroStory } from "./lib/use-hero-story"
 import heroImage from "./assets/galeria_uleam11.jpg"
@@ -167,6 +169,24 @@ export default function App() {
   const [sliderPaused, setSliderPaused] = useState(false)
   const [activeEvent, setActiveEvent] = useState<(typeof archivedEvents)[number] | null>(null)
   const [activeEventPhoto, setActiveEventPhoto] = useState(0)
+  const [reviewFormOpen, setReviewFormOpen] = useState(false)
+  const [approvedReviews, setApprovedReviews] = useState<PublicReview[]>([])
+
+  useEffect(() => {
+    let cancelled = false
+    fetchApprovedReviews()
+      .then((reviews) => {
+        if (!cancelled) setApprovedReviews(reviews)
+      })
+      .catch(() => {
+        if (!cancelled) setApprovedReviews([])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const closeReviewForm = useCallback(() => setReviewFormOpen(false), [])
   const heroRef = useRef<HTMLElement>(null)
   useHeroStory(heroRef)
   useEffect(() => {
@@ -791,6 +811,9 @@ export default function App() {
             </section>
           </div>
         )}
+        {reviewFormOpen && (
+          <ReviewFormModal onClose={closeReviewForm} />
+        )}
         <section
           id="resenas"
           className="reviews-section"
@@ -818,8 +841,15 @@ export default function App() {
               <a href="#cotizar" className="editorial-link">
                 La próxima historia puede ser la tuya <Arrow />
               </a>
+              <button
+                type="button"
+                className="editorial-link review-cta"
+                onClick={() => setReviewFormOpen(true)}
+              >
+                Deja tu reseña <Arrow />
+              </button>
             </div>
-            <ReviewMarquee />
+            <ReviewMarquee reviews={approvedReviews} />
           </div>
         </section>
         <section
